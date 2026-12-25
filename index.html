@@ -1,0 +1,2511 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth" data-mode="nyaman">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Klinik Kesehatan Online KKO — Demo Portofolio REZAWEB.ID</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            kko: {
+              deep: '#06283D',
+              med: '#0E5A7A',
+              teal: '#14919B',
+              bg: '#F5F9FB',
+              amber: '#F59E0B',
+              amberBg: '#FEF3C7',
+              red: '#E11D48',
+              redBg: '#FFE4E6'
+            }
+          },
+          fontFamily: {
+            heading: ['Plus Jakarta Sans', 'sans-serif'],
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --base-size: 15px;
+      --card-pad: 1.25rem;
+      --radius-hero: 18px;
+      --radius-card: 14px;
+    }
+    html[data-mode="nyaman"] { --base-size: 15.5px; --card-pad: 1.3rem; }
+    html[data-mode="ringkas"] { --base-size: 13.75px; --card-pad: 0.95rem; }
+    html[data-mode="lansia"] { --base-size: 18px; --card-pad: 1.5rem; }
+    html[data-mode="lansia"] button,
+    html[data-mode="lansia"] select,
+    html[data-mode="lansia"] input[type="text"],
+    html[data-mode="lansia"] input[type="number"],
+    html[data-mode="lansia"] input[type="date"],
+    html[data-mode="lansia"] input[type="time"] { min-height: 44px; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      font-size: var(--base-size);
+      background:
+        radial-gradient(circle at 90% 4%, rgba(20, 145, 155, 0.07), transparent 38%),
+        radial-gradient(circle at 8% 92%, rgba(14, 90, 122, 0.05), transparent 42%),
+        #F4F8FA;
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .font-heading { font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.018em; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .scroll-mt { scroll-margin-top: 6.5rem; }
+
+    .kko-card {
+      position: relative;
+      background: #FFFFFF;
+      border: 1px solid rgba(14, 90, 122, 0.12);
+      border-radius: var(--radius-card);
+      padding: var(--card-pad);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 6px 20px -8px rgba(6, 40, 61, 0.06),
+        0 1px 3px rgba(6, 40, 61, 0.03);
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, border-color 0.2s ease;
+    }
+    .kko-card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 1),
+        0 16px 30px -14px rgba(6, 40, 61, 0.15),
+        0 4px 10px -4px rgba(20, 145, 155, 0.12);
+      border-color: rgba(20, 145, 155, 0.42);
+    }
+
+    .kko-pill {
+      border-radius: 9999px;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.16s ease, box-shadow 0.18s ease;
+    }
+    .kko-pill:active { transform: scale(0.975); }
+
+    .kko-hero-mesh {
+      border-radius: var(--radius-hero);
+      background:
+        radial-gradient(circle at 84% 18%, rgba(94, 234, 212, 0.24), transparent 44%),
+        radial-gradient(circle at 12% 88%, rgba(245, 158, 11, 0.15), transparent 45%),
+        linear-gradient(132deg, #06283D 0%, #0E5A7A 55%, #14919B 100%);
+    }
+
+    .kko-glass-header {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px) saturate(145%);
+      -webkit-backdrop-filter: blur(14px) saturate(145%);
+    }
+
+    .kko-subtab-sticky {
+      position: sticky;
+      top: 6.1rem;
+      z-index: 20;
+      background: rgba(244, 248, 250, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 0.4rem 0;
+      border-radius: 9999px;
+    }
+
+    .kko-doc-sheet {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FAFCFE 100%);
+      border: 1px solid rgba(6, 40, 61, 0.14);
+      border-radius: 14px;
+      box-shadow: 0 10px 24px -14px rgba(6, 40, 61, 0.14);
+    }
+    html[data-mode="nyaman"] { --base-size: 15.5px; --card-pad: 1.3rem; }
+    html[data-mode="ringkas"] { --base-size: 13.75px; --card-pad: 0.95rem; }
+    html[data-mode="lansia"] { --base-size: 18px; --card-pad: 1.5rem; }
+    html[data-mode="lansia"] button,
+    html[data-mode="lansia"] select,
+    html[data-mode="lansia"] input[type="text"],
+    html[data-mode="lansia"] input[type="number"],
+    html[data-mode="lansia"] input[type="date"],
+    html[data-mode="lansia"] input[type="time"] { min-height: 44px; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      font-size: var(--base-size);
+      background: radial-gradient(circle at top right, rgba(20, 145, 155, 0.06), transparent 42%), #F5F9FB;
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .font-heading { font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.015em; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .scroll-mt { scroll-margin-top: 6.5rem; }
+
+    .kko-card {
+      position: relative;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F9FCFE 100%);
+      border: 1px solid rgba(6, 40, 61, 0.09);
+      border-radius: 18px;
+      padding: var(--card-pad);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        0 4px 14px -4px rgba(6, 40, 61, 0.05),
+        0 1px 3px rgba(6, 40, 61, 0.03);
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s ease, border-color 0.22s ease;
+    }
+    .kko-card-hover:hover {
+      transform: translateY(-2.5px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 18px 32px -14px rgba(6, 40, 61, 0.16),
+        0 6px 12px -6px rgba(20, 145, 155, 0.12);
+      border-color: rgba(20, 145, 155, 0.42);
+    }
+
+    .kko-pill {
+      border-radius: 9999px;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.16s ease, box-shadow 0.18s ease;
+    }
+    .kko-pill:active { transform: scale(0.975); }
+
+    .kko-hero-mesh {
+      background:
+        radial-gradient(circle at 84% 18%, rgba(94, 234, 212, 0.24), transparent 44%),
+        radial-gradient(circle at 12% 88%, rgba(245, 158, 11, 0.16), transparent 45%),
+        linear-gradient(132deg, #06283D 0%, #0B4662 52%, #14919B 100%);
+    }
+
+    .kko-glass-header {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px) saturate(140%);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+    }
+    .kko-card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px -12px rgba(6, 40, 61, 0.14), 0 4px 10px -4px rgba(20, 145, 155, 0.1);
+      border-color: rgba(20, 145, 155, 0.38);
+    }
+
+    .kko-pill {
+      border-radius: 9999px;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.16s ease;
+    }
+    .kko-pill:active { transform: scale(0.98); }
+
+    .kko-hero-mesh {
+      background:
+        radial-gradient(circle at 82% 22%, rgba(94, 234, 212, 0.22), transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(245, 158, 11, 0.14), transparent 42%),
+        linear-gradient(135deg, #06283D 0%, #0E5A7A 56%, #14919B 100%);
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .page-enter { animation: fadeSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.38); }
+    }
+    .pulse-dot { animation: pulseDot 1.8s ease-in-out infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pulse-dot, .page-enter { animation: none !important; opacity: 1 !important; transform: none !important; }
+      .kko-card-hover:hover { transform: none !important; }
+    }
+
+    .body-part { cursor: pointer; transition: fill 0.18s ease, stroke 0.18s ease; }
+    .body-part:hover { fill: #99F6E4; stroke: #0E5A7A; }
+    .body-part.active { fill: #14919B; stroke: #06283D; stroke-width: 2.5; }
+
+    @media (min-width: 1024px) {
+      aside.sidebar-collapsed { width: 4.85rem; }
+      aside.sidebar-collapsed .nav-label,
+      aside.sidebar-collapsed .nav-count,
+      aside.sidebar-collapsed .sidebar-brand-text,
+      aside.sidebar-collapsed .sidebar-footer-box { display: none; }
+      aside.sidebar-collapsed .nav-btn { justify-content: center; padding-left: 0; padding-right: 0; }
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #FFFFFF !important; color: #000000 !important; }
+      main { margin: 0 !important; padding: 0 !important; width: 100% !important; }
+      .kko-card { box-shadow: none !important; border: 1px solid #94A3B8 !important; break-inside: avoid; }
+    }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #F1F5F9; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOPBAR TETAP: SIMULASI & DARURAT -->
+  <div class="no-print sticky top-0 z-50 bg-kko-deep text-white border-b border-white/10 shadow-sm">
+    <div class="max-w-[1640px] mx-auto px-3 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-kko-teal text-white font-heading font-extrabold tracking-wider shrink-0">KKO</span>
+        <span class="truncate font-medium">
+          <strong class="text-amber-300">SIMULASI EDUKASI:</strong> Klinik Kesehatan Online KKO — Demo portofolio <strong>REZAWEB.ID</strong> (bukan layanan medis resmi • zero-PII).
+        </span>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="hidden md:inline-flex items-center gap-1.5 text-rose-200 font-semibold">
+          <span class="w-2 h-2 rounded-full bg-rose-500 pulse-dot"></span>Darurat:
+        </span>
+        <a href="tel:112" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-600 hover:bg-rose-700 text-white font-bold tabular-nums transition">112</a>
+        <a href="tel:1500567" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 text-white font-semibold tabular-nums transition">Halo Kemenkes 1500-567</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- LAYOUT UTAMA -->
+  <div class="flex-1 flex relative max-w-[1640px] w-full mx-auto">
+
+    <!-- BACKDROP MOBILE -->
+    <div id="mobileBackdrop" class="no-print fixed inset-0 bg-slate-900/50 z-40 hidden lg:hidden" onclick="toggleMobileSidebar(false)"></div>
+
+    <!-- SIDEBAR KIRI (15 HALAMAN) -->
+    <aside id="sidebar" class="no-print fixed lg:sticky top-[40px] left-0 z-40 h-[calc(100vh-40px)] w-72 bg-white border-r border-slate-200 flex flex-col transition-all duration-200 -translate-x-full lg:translate-x-0 shrink-0">
+      <div class="p-3.5 border-b border-slate-100 flex items-center justify-between gap-2">
+        <button onclick="navigateTo(1)" class="flex items-center gap-2.5 text-left min-w-0 group" title="Klinik Kesehatan Online KKO">
+          <div id="sidebarLogoContainer" class="shrink-0"></div>
+          <div class="sidebar-brand-text min-w-0">
+            <div class="font-heading font-extrabold text-kko-deep text-[13.5px] leading-tight truncate">Klinik Kesehatan Online</div>
+            <div class="text-[11px] text-kko-teal font-bold tracking-wide">KKO • REZAWEB.ID</div>
+          </div>
+        </button>
+        <button onclick="toggleDesktopSidebar()" title="Perkecil/Perlebar Sidebar" class="hidden lg:inline-flex p-1.5 rounded-lg text-slate-400 hover:text-kko-deep hover:bg-slate-100 transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+        </button>
+        <button onclick="toggleMobileSidebar(false)" class="lg:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-100">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav id="sidebarNav" class="flex-1 overflow-y-auto p-2.5 space-y-0.5"></nav>
+
+      <div class="sidebar-footer-box p-3 border-t border-slate-100 bg-slate-50/80 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Profil Anonim</span>
+          <span class="text-[10px] font-bold text-kko-teal">Zero-PII</span>
+        </div>
+        <select id="sidebarProfileSelect" onchange="setProfile(this.value)" class="w-full text-xs font-semibold bg-white border border-slate-200 rounded-lg px-2.5 py-2 text-kko-deep focus:outline-none focus:ring-2 focus:ring-kko-teal">
+          <option value="Dewasa">Dewasa (Anonim)</option>
+          <option value="Anak">Anak (Anonim)</option>
+          <option value="Lansia">Lansia (Anonim)</option>
+        </select>
+        <button onclick="askClearAll()" class="w-full py-1.5 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold transition">Hapus Semua Data</button>
+      </div>
+    </aside>
+
+    <!-- KONTEN KANAN -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- HEADER BAR -->
+      <header class="no-print sticky top-[40px] z-30 kko-glass-header border-b border-slate-200/80 px-3 sm:px-6 py-2.5 flex items-center justify-between gap-3 shadow-2xs">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button onclick="toggleMobileSidebar(true)" class="lg:hidden p-2 rounded-xl border border-slate-200 text-kko-deep hover:bg-slate-50">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="px-1.5 py-0.5 text-[10px] font-extrabold rounded bg-kko-deep text-white tracking-wider">KKO</span>
+              <h1 id="headerPageTitle" class="font-heading font-bold text-kko-deep text-base sm:text-lg truncate">Beranda & Akses Cepat</h1>
+            </div>
+            <p id="headerPageSubtitle" class="text-[11px] text-slate-500 truncate hidden sm:block">Halaman 1 dari 15 • KKO-001–025</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="openSearchModal()" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition border border-slate-200">
+            <svg class="w-4 h-4 text-kko-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <span class="hidden md:inline">Cari entri unik...</span>
+            <kbd class="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-bold bg-white rounded border border-slate-300 text-slate-500">Ctrl+K</kbd>
+          </button>
+          <button onclick="navigateTo(14)" class="relative inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-kko-deep text-xs font-bold border border-teal-200 transition" title="Buka Doctor Brief">
+            <svg class="w-4 h-4 text-kko-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg>
+            <span class="hidden sm:inline">Brief</span>
+            <span id="briefBadgeCount" class="px-1.5 py-0.2 rounded-full bg-kko-teal text-white text-[10px] font-extrabold tabular-nums">0</span>
+          </button>
+          <div class="hidden xl:flex items-center bg-slate-100 p-0.5 rounded-xl border border-slate-200 text-[11px] font-semibold">
+            <button data-mode-btn="nyaman" onclick="setDisplayMode('nyaman')" class="px-2.5 py-1.5 rounded-lg transition">Nyaman</button>
+            <button data-mode-btn="ringkas" onclick="setDisplayMode('ringkas')" class="px-2.5 py-1.5 rounded-lg transition">Ringkas</button>
+            <button data-mode-btn="lansia" onclick="setDisplayMode('lansia')" class="px-2.5 py-1.5 rounded-lg transition">Lansia</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN PAGE CONTAINER -->
+      <main id="pageContainer" class="flex-1 p-3.5 sm:p-6 space-y-6"></main>
+
+      <!-- FOOTER + SUMBER & DASAR INFORMASI -->
+      <footer class="no-print mt-8 bg-kko-deep text-slate-200 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-5">
+            <div class="flex items-center gap-3">
+              <div id="footerLogoContainer" class="shrink-0"></div>
+              <div>
+                <div class="font-heading font-extrabold text-white text-base">Klinik Kesehatan Online KKO</div>
+                <div class="text-xs text-slate-300">Demo B2B / Publik Portofolio <strong>REZAWEB.ID</strong> • 15 Halaman & 500 Entri Edukasi</div>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <button onclick="navigateTo(14)" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 transition font-semibold">Doctor Brief</button>
+              <button onclick="navigateTo(15)" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 transition font-semibold">Tata Kelola & Zero-PII</button>
+              <button onclick="askClearAll()" class="px-3 py-1.5 rounded-lg bg-rose-600/85 hover:bg-rose-600 text-white transition font-semibold">Hapus Semua Data</button>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="font-heading font-bold text-white text-sm mb-3 flex items-center gap-2">
+              <svg class="w-4 h-4 text-teal-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+              Sumber & Dasar Informasi (Pemisahan Kerangka Rujukan)
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs text-slate-300">
+              <div class="bg-white/5 border border-white/10 rounded-xl p-3">
+                <div class="font-semibold text-amber-300 mb-1">Klasifikasi Klinis (Edukasi)</div>
+                <p>WHO ICD-10/ICD-11, LOINC/SNOMED CT & kode ATC/INN sebagai kerangka konsep edukasi terstruktur.</p>
+              </div>
+              <div class="bg-white/5 border border-white/10 rounded-xl p-3">
+                <div class="font-semibold text-amber-300 mb-1">Regulasi & Privasi</div>
+                <p>UU No. 27/2022 tentang PDP & Permenkes No. 24/2022 tentang RME (simulasi ketat zero-PII di lokal).</p>
+              </div>
+              <div class="bg-white/5 border border-white/10 rounded-xl p-3">
+                <div class="font-semibold text-amber-300 mb-1">Rujukan Publik</div>
+                <p>Pedoman umum BPOM RI, Kementerian Kesehatan RI (Halo Kemenkes 1500-567), dan standar P3K dasar.</p>
+              </div>
+              <div class="bg-white/5 border border-white/10 rounded-xl p-3">
+                <div class="font-semibold text-amber-300 mb-1">Faskes & Tinjauan Demo</div>
+                <p>Lokasi faskes Makassar berlabel <em>simulasi portofolio</em>. Tanggal tinjauan konten demo: <strong class="text-white">Desember 2026</strong>.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-[11px] text-slate-400 flex flex-col sm:flex-row justify-between gap-2 pt-2 border-t border-white/10">
+            <span>© 2026 Klinik Kesehatan Online KKO • Portofolio REZAWEB.ID. Zero-build HTML/CSS/JS siap GitHub Pages.</span>
+            <span>Tinjauan konten demo: <strong class="text-white">25 Des 2026</strong> • Darurat: <strong>112</strong></span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- DRAWER DETAIL KARTU (AGAR DAFTAR TIDAK MENUMPUK) -->
+  <div id="detailDrawer" class="no-print fixed inset-0 z-[72] hidden justify-end bg-slate-900/55 backdrop-blur-xs" onclick="if(event.target===this) closeDetailDrawer()">
+    <div class="bg-white w-full max-w-lg h-full shadow-2xl border-l border-slate-200 flex flex-col page-enter">
+      <div class="p-4 border-b border-slate-200 flex items-center justify-between bg-kko-deep text-white">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="drawerCode" class="font-mono text-xs font-extrabold px-2 py-0.5 rounded bg-kko-teal text-white shrink-0">KKO-001</span>
+          <h3 id="drawerTitle" class="font-heading font-bold text-sm sm:text-base truncate">Detail Edukasi</h3>
+        </div>
+        <button onclick="closeDetailDrawer()" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold shrink-0">Tutup</button>
+      </div>
+      <div id="drawerBody" class="flex-1 overflow-y-auto p-5 space-y-4 text-sm text-slate-700"></div>
+      <div class="p-4 border-t border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2">
+        <span id="drawerSource" class="text-[11px] font-semibold text-slate-500"></span>
+        <div class="flex gap-2">
+          <button onclick="closeDetailDrawer()" class="px-3.5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-kko-deep text-xs font-bold">Kembali</button>
+          <button id="drawerPinBtn" class="px-4 py-2 rounded-xl bg-kko-deep hover:bg-kko-teal text-white text-xs font-bold">Kirim ke Doctor Brief</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PENCARIAN GLOBAL (CTRL+K) -->
+  <div id="searchModal" class="no-print fixed inset-0 z-[70] hidden items-start justify-center pt-14 sm:pt-20 px-3 bg-slate-900/60 backdrop-blur-sm" onclick="if(event.target===this) closeSearchModal()">
+    <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden page-enter">
+      <div class="p-3 sm:p-4 border-b border-slate-200 flex items-center gap-3">
+        <svg class="w-5 h-5 text-kko-teal shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="globalSearchInput" type="text" oninput="renderSearchResults(this.value)" placeholder="Cari 500 entri KKO-001 s.d. KKO-500, ICD-10, obat INN, lab, faskes..." class="w-full text-sm sm:text-base focus:outline-none text-kko-deep placeholder-slate-400" />
+        <button onclick="closeSearchModal()" class="px-2 py-1 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600">ESC</button>
+      </div>
+      <div id="globalSearchMeta" class="px-4 py-1.5 bg-slate-50 border-b border-slate-100 text-[11px] font-semibold text-slate-500"></div>
+      <div id="globalSearchResults" class="max-h-[58vh] overflow-y-auto p-2 divide-y divide-slate-100"></div>
+    </div>
+  </div>
+
+  <!-- MODAL KONFIRMASI HAPUS DATA -->
+  <div id="clearModal" class="no-print fixed inset-0 z-[75] hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm" onclick="if(event.target===this) closeClearModal()">
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 p-5 space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        </div>
+        <div>
+          <h3 class="font-heading font-bold text-kko-deep text-base">Hapus Semua Data Lokal?</h3>
+          <p class="text-xs text-slate-500">Tindakan ini menghapus riwayat triage, item Doctor Brief, pengingat obat, dan tracker tensi dari browser ini.</p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeClearModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Batal</button>
+        <button onclick="executeClearAll()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">Ya, Hapus Semua</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL FALLBACK CETAK (DOCTOR BRIEF) -->
+  <div id="printFallbackModal" class="no-print fixed inset-0 z-[76] hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm" onclick="if(event.target===this) closePrintModal()">
+    <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden max-h-[88vh] flex flex-col">
+      <div class="p-4 border-b border-slate-200 flex items-center justify-between bg-kko-deep text-white">
+        <div class="flex items-center gap-2 font-heading font-bold text-sm sm:text-base">
+          <div id="printModalLogo"></div>
+          <span>KKO — Pratinjau Lembar Cetak (Doctor Brief)</span>
+        </div>
+        <button onclick="closePrintModal()" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-semibold">Tutup</button>
+      </div>
+      <div id="printFallbackContent" class="p-5 overflow-y-auto text-xs sm:text-sm whitespace-pre-wrap font-mono bg-slate-50 text-slate-800 leading-relaxed"></div>
+      <div class="p-4 border-t border-slate-200 flex flex-wrap justify-end gap-2 bg-white">
+        <button onclick="copyText(document.getElementById('printFallbackContent').textContent, 'Doctor Brief berhasil disalin!')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-kko-deep text-xs font-bold">Salin Teks</button>
+        <button onclick="downloadBriefFile('html')" class="px-3 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-kko-med border border-teal-200 text-xs font-bold">Unduh .HTML</button>
+        <button onclick="openPrintInNewTab()" class="px-3 py-2 rounded-xl bg-kko-deep hover:bg-kko-med text-white text-xs font-bold">Buka di Tab Baru</button>
+        <button onclick="tryNativePrint()" class="px-3 py-2 rounded-xl bg-kko-teal hover:bg-kko-med text-white text-xs font-bold">Cetak via Browser</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SINGLE TOAST CONTAINER -->
+  <div id="toastContainer" class="no-print fixed top-14 right-5 z-[65] pointer-events-none max-w-sm"></div>
+
+  <script>
+    // =========================================================================
+    // 1. KKO BRAND MARK / EMBLEM SVG (BADGE & MONOKROM CETAK)
+    // =========================================================================
+    function getKKOEmblemSVG(variant = 'badge', size = 38) {
+      const isMono = variant === 'mono';
+      const gradId = `kkoGrad_${variant}_${size}`;
+      const bg = isMono ? '#0F172A' : `url(#${gradId})`;
+      const ring = isMono ? '#E2E8F0' : '#5EEAD4';
+      const pulse = isMono ? '#FFFFFF' : '#FCD34D';
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Klinik Kesehatan Online KKO">
+          ${!isMono ? `<defs><linearGradient id="${gradId}" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#06283D"/><stop offset="55%" stop-color="#0E5A7A"/><stop offset="100%" stop-color="#14919B"/></linearGradient></defs>` : ''}
+          <rect x="2" y="2" width="60" height="60" rx="16" fill="${bg}"/>
+          <path d="M22 8H42L56 22V42L42 56H22L8 42V22L22 8Z" stroke="${ring}" stroke-opacity="0.45" stroke-width="2"/>
+          <path d="M12 31H21L25 22L30 39L35 27L39 31H52" stroke="${pulse}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="32" y="50" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" font-weight="800" letter-spacing="1.2">KKO</text>
+        </svg>`;
+    }
+
+    // =========================================================================
+    // 2. ARSITEKTUR 15 HALAMAN & DATASET UNIK TERVERIFIKASI (TANPA DUPLIKAT)
+    // =========================================================================
+    const PAGES = [
+      { id: 1, title: 'Beranda & Akses Cepat', short: 'Beranda', icon: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>' },
+      { id: 2, title: 'Cek Gejala / Triage', short: 'Cek Gejala', icon: '<circle cx="12" cy="5" r="2.5"/><path d="M9 9h6l1 6h-2v6h-4v-6H8l1-6z"/>' },
+      { id: 3, title: 'Darurat & P3K', short: 'Darurat & P3K', icon: '<path d="M12 3 2 20h20L12 3z"/><path d="M12 9v4M12 17h.01"/>' },
+      { id: 4, title: 'Direktori RS & Faskes', short: 'RS & Faskes', icon: '<path d="M4 21V7l8-4 8 4v14"/><path d="M9 21v-5h6v5M12 8v4M10 10h4"/>' },
+      { id: 5, title: 'Kamus Penyakit & ICD-10', short: 'Penyakit ICD-10', icon: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>' },
+      { id: 6, title: 'Direktori Obat & Interaksi', short: 'Obat & Interaksi', icon: '<path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/>' },
+      { id: 7, title: 'Lab & Radiologi', short: 'Lab & Radiologi', icon: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/>' },
+      { id: 8, title: 'Kesehatan Ibu & Kehamilan', short: 'Ibu & Hamil', icon: '<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>' },
+      { id: 9, title: 'Anak, Imunisasi & Remaja', short: 'Anak & Imunisasi', icon: '<circle cx="12" cy="8" r="4"/><path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/>' },
+      { id: 10, title: 'Lansia & Geriatri', short: 'Lansia & Geriatri', icon: '<path d="M12 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/><path d="M7 22l2-8 3 3 2-5 3 10"/>' },
+      { id: 11, title: 'Mental, Tidur & Gaya Hidup', short: 'Mental & Tidur', icon: '<path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/>' },
+      { id: 12, title: 'Spesialisasi Organ Lanjutan', short: 'Spesialis Organ', icon: '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>' },
+      { id: 13, title: 'Kalkulator & Konverter', short: 'Kalkulator', icon: '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h8"/>' },
+      { id: 14, title: 'Doctor Brief & Riwayat', short: 'Doctor Brief', icon: '<path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/>' },
+      { id: 15, title: 'Edukasi, Sanitasi & Tata Kelola', short: 'Tata Kelola', icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>' }
+    ];
+
+    const SUBTAB_SEEDS = {
+      1: ['Akses Cepat', 'Sorotan Musiman', 'Panduan Zero-PII', 'Kalkulator Populer', 'Status Urgensi'],
+      2: ['Peta Tubuh', 'Keluhan Utama', 'Durasi & Onset', 'Komorbid & Alergi', 'Red Flags'],
+      3: ['Jantung & Stroke', 'Tersedak & CPR', 'Luka Bakar & Trauma', 'Kejang & Pingsan', 'Gigitan & Keracunan'],
+      4: ['RS Rujukan', 'RS Swasta', 'Puskesmas & Klinik', 'Penunjang 24 Jam', 'Rujukan & BPJS'],
+      5: ['Kardiologi', 'Respirasi', 'Pencernaan', 'Metabolik', 'Tropis & Saraf'],
+      6: ['Analgesik & Demam', 'Lambung & Alergi', 'Kronis & Antibiotik', 'Interaksi Obat', 'Penyimpanan & Buang'],
+      7: ['Hematologi', 'Metabolik & Lipid', 'Ginjal & Hati', 'Infeksi & Urin', 'Radiologi'],
+      8: ['Trimester 1', 'Trimester 2', 'Trimester 3', 'Persalinan & Nifas', 'Laktasi & KB'],
+      9: ['Imunisasi Dasar', 'Tumbuh Kembang', 'MPASI & Gizi', 'Penyakit Anak', 'Remaja'],
+      10: ['Risiko Jatuh', 'Polifarmasi', 'Nutrisi & Hidrasi', 'Kognitif & Tulang', 'Caregiver'],
+      11: ['Stres & Burnout', 'Cemas & Depresi', 'Tidur & Relaksasi', 'Gizi Seimbang', 'Ergonomi & Travel'],
+      12: ['Kulit', 'Mata', 'THT & Gigi', 'Alergi & Ortopedi', 'Kesehatan Kerja'],
+      13: ['Antropometri', 'Cairan & Kalori', 'Kehamilan', 'Konverter Satuan', 'Tracker Lokal'],
+      14: ['Template Brief', 'Pertanyaan Poli', 'Profil Anonim', 'Ekspor & Cetak', 'Riwayat Lokal'],
+      15: ['Sanitasi & 3M Plus', 'Rawat Inap', 'Glosarium A–Z', 'Privasi Zero-PII', 'Sumber & FAQ']
+    };
+
+    const TOPIC_SEEDS = {
+      1: [
+        'Pencarian Global Ctrl+K', 'Banner Disclaimer Simulasi', 'Pintasan Darurat 112', 'Halo Kemenkes 1500-567', 'Quick-Launch Triage Gejala',
+        'Ringkasan Faskes Aktif', 'Mode Tampilan Nyaman', 'Mode Tampilan Ringkas', 'Mode Aksesibilitas Lansia', 'Panduan Privasi Zero-PII',
+        'Kalender Musim DBD', 'Kalender Musim ISPA', 'Antisipasi Heatstroke', 'Checklist Mudik Sehat', 'Sorotan Vaksinasi Dewasa',
+        'Pintasan Kalkulator IMT', 'Pintasan Kebutuhan Cairan', 'Pintasan Kalkulator BMR', 'Pintasan Usia Kehamilan', 'Cara Baca Status Urgensi',
+        'Alur Kirim ke Doctor Brief', 'FAQ Demo Portofolio', 'Batas Simulasi Klinis', 'Kesiapan Integrasi RME/API', 'Log Tinjauan Konten Demo'
+      ],
+      2: [
+        'Nyeri Kepala Tegang', 'Migrain Berdenyut', 'Pusing Berputar (Vertigo)', 'Nyeri Dada Sebelah Kiri', 'Dada Terasa Tertekan',
+        'Sesak Napas Mendadak', 'Batuk Darah (Hemoptisis)', 'Nyeri Ulu Hati (Epigastrik)', 'Nyeri Perut Kanan Bawah', 'Muntah Berulang & Dehidrasi',
+        'Demam Akut Tinggi', 'Menggigil & Berkeringat', 'Kesemutan & Baas Ekstremitas', 'Kelemahan Satu Sisi Tubuh', 'Ruam Kulit Mendadak',
+        'Bengkak & Nyeri Sendi', 'Pingsan (Sinkop)', 'Nyeri Punggung Bawah', 'Nyeri Pinggang Menjalar', 'Mata Kabur Mendadak',
+        'Gangguan Bicara Pelo', 'Skala Nyeri 0–10 Visual', 'Pola Onset Akut vs Kronis', 'Evaluasi Durasi Gejala', 'Filter Komorbid Hipertensi',
+        'Filter Komorbid Diabetes', 'Filter Komorbid Asma', 'Filter Komorbid Penyakit Jantung', 'Filter Alergi Obat/Makanan', 'Matriks Urgensi Mandiri–IGD'
+      ],
+      3: [
+        'Serangan Jantung (ACS)', 'Stroke FAST / SeGeRa Ke RS', 'Henti Napas & CPR Dasar', 'Tersedak Dewasa (Heimlich)', 'Tersedak Anak (Back Blows)',
+        'Tersedak Bayi (<1 Tahun)', 'Luka Bakar Derajat 1', 'Luka Bakar Derajat 2', 'Luka Bakar Derajat 3', 'Luka Bakar Bahan Kimia',
+        'Luka Bakar Sengatan Listrik', 'Perdarahan Hebat & Balut Tekan', 'Posisi Pemulihan (Recovery)', 'Kejang Demam Anak', 'Kejang Epilepsi Dewasa',
+        'Larangan Benda ke Mulut Kejang', 'Anafilaksis Reaksi Berat', 'Gigitan Ular Berbisa', 'Gigitan Anjing / Risiko Rabies', 'Sengatan Lebah & Serangga',
+        'Pertolongan Mimisan (Epistaksis)', 'Keracunan Makanan Akut', 'Keracunan Bahan Rumah Tangga', 'Pertolongan Korban Tenggelam', 'Syok Hipovolemik',
+        'Heatstroke / Sengatan Panas', 'Dehidrasi Berat Darurat', 'Hipotermia / Kedinginan', 'Patah Tulang & Bidai Dasar', 'Keseleo (Prinsip PEACE & LOVE)',
+        'Cedera Kepala Ringan', 'Trauma & Benda Asing Mata', 'Benda Asing Telinga/Hidung', 'Serangan Asma Akut', 'Hipoglikemia Berat & Krisis Tensi'
+      ],
+      4: [
+        'RSUP Makassar (Kawasan CPI)', 'RSUP Dr. Wahidin Sudirohusodo', 'RSUD Kota Makassar (Daya)', 'RSUD Haji Makassar', 'RS Tadjuddin Chalid Makassar',
+        'RS Ibnu Sina YW-UMI', 'RS Stella Maris Losari', 'RS Siloam Hospitals Makassar', 'RS Hermina Panakkukang', 'RS Awal Bros / Primaya Makassar',
+        'RS Bhayangkara Makassar', 'RS Pelamonia Tk. II', 'RS Akademis Jaury Jusuf', 'RS Labuang Baji Makassar', 'RS Khusus Ibu & Anak Pertiwi',
+        'RSUD Sayang Rakyat Makassar', 'RS Hikmah Makassar', 'RS Islam Faisal Makassar', 'Puskesmas Tamalanrea', 'Puskesmas Panakkukang',
+        'Puskesmas Rappocini', 'Puskesmas Biringkanaya', 'Puskesmas Mariso & Mamajang', 'Klinik Pratama Area Pettarani', 'Apotek Jaringan 24 Jam',
+        'Lab Klinik & Sampling Pagi', 'Layanan IGD 24 Jam Makassar', 'Ketersediaan ICU / NICU / PICU', 'Unit Hemodialisis (Cuci Darah)', 'Radiologi CT-Scan & MRI',
+        'Bank Darah & PMI Makassar', 'Direktori Poli Spesialis', 'Komparator 2–3 RS Berdampingan', 'Alur Rujukan FKTP ke FKTL', 'Checklist Berkas BPJS & Asuransi'
+      ],
+      5: [
+        'Hipertensi Esensial (I10)', 'Penyakit Jantung Koroner (I25)', 'Angina Pektoris (I20)', 'Gagal Jantung (I50)', 'Aritmia / Fibrilasi Atrium (I48)',
+        'ISPA Akut (J06)', 'Influenza Musiman (J10)', 'Asma Bronkial (J45)', 'PPOK (J44)', 'Tuberkulosis Paru (A15)',
+        'Pneumonia Komunitas (J18)', 'Bronkitis Akut (J20)', 'Rinitis Alergi (J30)', 'GERD / Refluks Asam (K21)', 'Gastritis / Maag (K29)',
+        'Tukak Peptik (K27)', 'Diare Akut (A09)', 'Disentri Bakteri/Amuba', 'Konstipasi Kronis (K59)', 'Hemoroid / Wasir (K64)',
+        'Batu Empedu / Kolelitiasis (K80)', 'Hepatitis A Akut (B15)', 'Hepatitis B Kronis (B18)', 'Diabetes Melitus Tipe 2 (E11)', 'Dislipidemia / Kolesterol (E78)',
+        'Asam Urat / Gout (M10)', 'Hipotiroidisme (E03)', 'Hipertiroidisme (E05)', 'Obesitas Dewasa (E66)', 'Demam Berdarah Dengue (A97)',
+        'Demam Tifoid (A01)', 'Malaria Endemik (B54)', 'Leptospirosis (A27)', 'Campak / Morbili (B05)', 'Cacar Air / Varisela (B01)',
+        'Herpes Zoster (B02)', 'Migrain (G43)', 'Tension-Type Headache (G44)', 'Vertigo / BPPV (H81)', 'Epilepsi (G40)',
+        'Neuropati Perifer (G62)', 'Infeksi Saluran Kemih (N39)', 'Batu Ginjal / Nefrolitiasis (N20)', 'Pembesaran Prostat / BPH (N40)', 'Penyakit Ginjal Kronis (N18)',
+        'Nyeri Punggung Bawah / LBP (M54)', 'Osteoartritis Lutut (M17)', 'Frozen Shoulder (M75)', 'Anemia Defisiensi Besi (D50)', 'Lupus / Autoimun Dasar (M32)'
+      ],
+      6: [
+        'Paracetamol (Analgesik/Antipiretik)', 'Ibuprofen (NSAID)', 'Asam Mefenamat (NSAID)', 'Natrium Diklofenak (NSAID)', 'Antasida Aluminium-Magnesium',
+        'Omeprazole (PPI Lambung)', 'Lansoprazole (PPI Lambung)', 'Famotidine (H2-Blocker)', 'Cetirizine (Antihistamin Non-Sedatif)', 'Loratadine (Antihistamin Non-Sedatif)',
+        'CTM (Antihistamin Sedatif)', 'Domperidone (Antiemetik)', 'Ondansetron (Antiemetik Resep)', 'Oralit (Garam Rehidrasi)', 'Zinc Sulfat (Terapi Diare Anak)',
+        'Pseudoephedrine (Dekongestan)', 'Oxymetazoline Semprot Hidung', 'Ambroxol (Mukolitik)', 'Asetilsistein (Mukolitik)', 'Dextromethorphan (Antitusif)',
+        'Amlodipine (Antihipertensi)', 'Captopril (ACE-Inhibitor)', 'Candesartan (ARB)', 'Metformin (Antidiabetik)', 'Glimepiride (Sulfonilurea)',
+        'Simvastatin (Penurun Kolesterol)', 'Atorvastatin (Penurun Kolesterol)', 'Allopurinol (Asam Urat)', 'Amoxicillin (Antibiotik Resep)', 'Azithromycin (Antibiotik Resep)',
+        'Ciprofloxacin (Antibiotik Resep)', 'Edukasi Resistensi AMR', 'Bahaya Duplikasi Paracetamol', 'Bahaya Duplikasi NSAID', 'Interaksi NSAID + Antikoagulan',
+        'Interaksi Antasida + Zat Besi', 'Interaksi Antasida + Fluorokuinolon', 'Interaksi Paracetamol + Alkohol', 'Interaksi Grapefruit + Statin', 'Interaksi Kafein + Dekongestan',
+        'Penyimpanan Suhu Ruang (<25°C)', 'Penyimpanan Chiller (2–8°C)', 'Beyond-Use Date Tetes Mata', 'Beyond-Use Date Sirup Kering', 'Pembuangan Obat Kedaluwarsa Aman'
+      ],
+      7: [
+        'Hemoglobin (Hb)', 'Hematokrit (Ht)', 'Leukosit (Sel Darah Putih)', 'Trombosit (Keping Darah)', 'Laju Endap Darah (LED)',
+        'Indeks Eritrosit (MCV/MCH)', 'Gula Darah Puasa (GDP)', 'Gula Darah 2 Jam PP', 'Gula Darah Sewaktu (GDS)', 'HbA1c (Kontrol 3 Bulan)',
+        'Kolesterol Total', 'LDL (Kolesterol Jahat)', 'HDL (Kolesterol Baik)', 'Trigliserida', 'Asam Urat Darah',
+        'Ureum (Fungsi Ginjal)', 'Kreatinin Serum', 'eGFR (Laju Filtrasi Ginjal)', 'SGOT / AST (Hati)', 'SGPT / ALT (Hati)',
+        'Bilirubin Total & Direk', 'Albumin Serum', 'Elektrolit Natrium (Na)', 'Elektrolit Kalium (K)', 'Elektrolit Klorida & Kalsium',
+        'TSH (Fungsi Tiroid)', 'FT4 (Hormon Tiroid)', 'CRP (Penanda Inflamasi)', 'Prokalsitonin (Infeksi Berat)', 'NS1 & IgM-IgG Dengue',
+        'Urinalisis Lengkap (Urin Rutin)', 'Pemeriksaan Feses Rutin', 'Faktor Pengganggu Tes (Puasa)', 'Persiapan X-Ray & USG', 'Persiapan CT-Scan, MRI, EKG & Echo'
+      ],
+      8: [
+        'Mual Muntah Trimester 1', 'Hiperemesis Gravidarum', 'Suplementasi Asam Folat', 'Flek Awal Kehamilan', 'Red Flags Kehamilan Ektopik',
+        'Kelelahan Trimester 1', 'Perubahan Hormon & Mood', 'USG Awal & Usia Kehamilan', 'Nutrisi Protein Trimester 1', 'Hindari Rokok & Alkohol Hamil',
+        'Anemia & Zat Besi (Fe)', 'Kebutuhan Kalsium & Vit D', 'Asam Lemak DHA/Omega-3', 'Pemantauan Gerakan Janin', 'Skrining Gula Gestasional (GDM)',
+        'Sakit Punggung Saat Hamil', 'Varises & Kram Kaki', 'Keputihan Normal vs Infeksi', 'Gigi & Gusi Saat Hamil', 'Posisi Tidur Miring Kiri',
+        'Preeklamsia Red Flags', 'Sindrom HELLP & Eklamsia', 'Ketuban Pecah Dini (KPD)', 'Kontraksi Asli vs Palsu', 'Gerakan Janin Berkurang',
+        'Posisi Janin Sungsang/Kepala', 'Persiapan Tas Persalinan RS', 'Tanda Awal Persalinan', 'Pemilihan Faskes Bersalin', 'Dukungan Pendamping Persalinan',
+        'Inisiasi Menyusu Dini (IMD)', 'Perawatan Luka Perineum', 'Perawatan Luka Operasi Sesar', 'Perdarahan Nifas (HPP) Flags', 'Demam & Infeksi Nifas',
+        'Baby Blues vs Depresi Nifas', 'Jadwal Kontrol Nifas KF1–KF4', 'Nutrisi Ibu Menyusui', 'Posisi & Perlekatan Menyusui', 'Payudara Bengkak / Mastitis',
+        'Manajemen & Simpan ASIP', 'Pencegahan Puting Lecet', 'KB Pascasalin (IUD/Implan)', 'KB Pil Progestin Menyusui', 'Obat Aman Trimester 1',
+        'Pantangan NSAID Trimester 3', 'Antibiotik Aman Kehamilan', 'Bahaya Jamu Tanpa Izin', 'Kafein Maksimal Saat Hamil', 'Olahraga Ringan Ibu Hamil'
+      ],
+      9: [
+        'Imunisasi HB-0 (Baru Lahir)', 'Imunisasi BCG (TBC)', 'Vaksin Polio Tetes (OPV)', 'Vaksin Polio Suntik (IPV)', 'DPT-HB-Hib Dasar',
+        'Vaksin PCV (Pneumonia)', 'Vaksin Rotavirus (Diare)', 'Vaksin Campak-Rubela (MR)', 'Imunisasi Lanjutan / Booster', 'Vaksin Influenza Anak',
+        'Kurva Tumbuh Kembang (KIA)', 'Pencegahan Stunting Sejak Dini', 'Pemantauan Lingkar Kepala', 'MPASI Awal (6 Bulan)', 'Tekstur MPASI 6–8 Bulan',
+        'Tekstur MPASI 9–11 Bulan', 'MPASI Makanan Keluarga 12+ Bln', 'Alergi Susu Sapi pada Bayi', 'Intoleransi Laktosa Anak', 'Manajemen Demam Anak',
+        'Kejang Demam Sederhana', 'Diare Anak & Oralit', 'Terapi Zinc 10 Hari Anak', 'Tanda Dehidrasi pada Anak', 'ISPA & Batuk Pilek Anak',
+        'Sesak & Tarikan Dinding Dada', 'Ruam Campak pada Anak', 'Ruam HFMD (Flu Singapura)', 'Ruam Roseola Infantum', 'Cacingan & Kebersihan Kuku',
+        'Perawatan Gigi Susu Anak', 'Gizi Anak Usia Sekolah', 'Pubertas & Kebersihan Remaja', 'Anemia pada Remaja Putri', 'Kesehatan Digital & Gawai'
+      ],
+      10: [
+        'Pencegahan Risiko Jatuh Rumah', 'Pencahayaan Koridor Lansia', 'Alas Kaki Anti-Selip Lansia', 'Pegangan Tangan Kamar Mandi', 'Review Polifarmasi Lansia',
+        'Risiko Interaksi Obat Rutin', 'Pencegahan Sarkopenia Otot', 'Asupan Protein Harian Lansia', 'Dehidrasi pada Usia Lanjut', 'Jadwal Minum Air Lansia',
+        'Hipertensi Terisolasi Lansia', 'Hipotensi Ortostatik', 'Lupa Wajar vs Demensia', 'Skrining Dini Alzheimer', 'Osteoporosis & Risiko Patah',
+        'Vitamin D & Kalsium Lansia', 'Inkontinensia Urin Lansia', 'Katarak & Tajam Penglihatan', 'Presbikusis (Pendengaran)', 'Perawatan Ulkus Dekubitus',
+        'Vaksinasi Influenza Lansia', 'Vaksinasi Pneumonia Lansia', 'Vaksinasi Herpes Zoster', 'Aktivitas Fisik Ramah Sendi', 'Keseimbangan & Senam Lansia',
+        'Kesehatan Mulut & Gigi Tiruan', 'Pola Tidur Lansia', 'Kesepian & Kesehatan Jiwa', 'Dukungan Caregiver Burnout', 'Perencanaan Kontrol Rutin'
+      ],
+      11: [
+        'Skrining Stres Kerja Akut', 'Tanda Kelelahan Burnout', 'Cemas Wajar vs Gangguan Cemas', 'Serangan Panik & Grounding', 'Tanda Depresi & Hotline Resmi',
+        'Manajemen Konflik & Batas Kerja', 'Prinsip Sleep Hygiene', 'Mengatasi Insomnia Ringan', 'Waspada Sleep Apnea', 'Pengaruh Kafein pada Tidur',
+        'Teknik Napas Relaksasi 4-7-8', 'Relaksasi Otot Progresif (PMR)', 'Mindfulness 5 Menit Harian', 'Jurnal Syukur & Regulasi Emosi', 'Panduan Gizi Isi Piringku',
+        'Membaca Label Gula/Garam', 'Bahaya Minuman Berpemanis', 'Diet Rendah Garam (DASH)', 'Peningkatan Serat & Sayur', 'Hidrasi Saat Aktivitas Padat',
+        'Strategi Berhenti Merokok', 'Bahaya Rokok Elektrik/Vape', 'Paparan Asap Rokok Ketiga', 'Ergonomi Meja & Kursi Kerja', 'Aturan Mata 20-20-20',
+        'Peregangan Bahu & Leher Kantor', 'Aktivitas Fisik 150 Menit/Mgg', 'Latihan Kekuatan Otot Dasar', 'Pencegahan Cedera Olahraga', 'Travel Medicine: Jet Lag',
+        'Mabuk Perjalanan (Motion)', 'Vaksinasi Perjalanan', 'Kotak P3K Perjalanan', 'Manajemen Waktu Layar', 'Keseimbangan Kerja-Hidup'
+      ],
+      12: [
+        'Dermatitis Kontak Alergi', 'Dermatitis Kontak Iritan', 'Dermatitis Atopik / Eksim', 'Infeksi Jamur / Tinea', 'Skabies (Kudis)',
+        'Akne / Jerawat Ringan-Sedang', 'Melasma & Hiperpigmentasi', 'Urtikaria (Biduran)', 'Pentingnya Tabir Surya SPF/PA', 'Perawatan Kulit Kering',
+        'Konjungtivitis Virus', 'Konjungtivitis Bakteri', 'Konjungtivitis Alergi', 'Mata Kering (Dry Eye)', 'Hordeolum (Bintitan)',
+        'Waspada Glaukoma Akut', 'Rabun Jauh (Miopia)', 'Rabun Dekat & Presbiopia', 'Astigmatisme (Silinder)', 'Otitis Eksterna (Telinga)',
+        'Otitis Media Akut', 'Sinusitis Akut & Kronis', 'Tonsilitis (Radang Amandel)', 'Laringitis (Suara Serak)', 'Mimisan Berulang Dewasa',
+        'Karies Gigi (Gigi Berlubang)', 'Gingivitis (Gusi Berdarah)', 'Sariawan Kronis (Stomatitis)', 'Impaksi Gigi Bungsu', 'Alergi Makanan vs Intoleransi',
+        'Rinitis Alergi Kronis', 'Tes Alergi Dasar (Edukasi)', 'Carpal Tunnel Syndrome (CTS)', 'Tendinitis & Nyeri Bahu', 'Keseleo Ligamen Pergelangan',
+        'Plantar Fasciitis (Tumit)', 'Kesehatan Kerja: Kebisingan', 'Paparan Debu & Masker APD', 'Ergonomi Angkat Beban', 'Keamanan Bahan Kimia Kerja'
+      ],
+      13: [
+        'Kalkulator IMT Asia-Pasifik', 'Kalkulator IMT Standar WHO', 'Estimasi Kebutuhan Cairan', 'Kalkulator BMR (Kalori Basal)', 'Kalkulator TDEE Harian',
+        'Lingkar Pinggang Risiko', 'Kalkulator Pack-Years Rokok', 'Usia Kehamilan (HPHT)', 'Estimasi HPL Persalinan', 'Kalkulator Ovulasi Edukatif',
+        'Konverter Glukosa mg/dL↔mmol/L', 'Konverter Kolesterol mg/dL↔mmol/L', 'Konverter Suhu °C ↔ °F', 'Konverter Berat kg ↔ lb', 'Konverter Tinggi cm ↔ in',
+        'Pengingat Minum Obat Lokal', 'Tracker Tekanan Darah Harian', 'Tracker Gula Darah Mandiri', 'Evaluasi Tren IMT Bulanan', 'Panduan Kalibrasi Tensi'
+      ],
+      14: [
+        'Generator Doctor Brief 1 Layar', 'Kronologi Triage Otomatis', 'Pertanyaan ke Dokter Umum', 'Pertanyaan ke Dokter Anak', 'Pertanyaan ke Dokter Obgyn',
+        'Pertanyaan ke Penyakit Dalam', 'Pertanyaan ke Dokter Jantung', 'Pertanyaan ke Dokter Kulit/Jiwa', 'Daftar Obat Aktif Lokal', 'Catatan Alergi Obat/Makanan',
+        'Profil Anonim Keluarga', 'Salin Ringkasan ke Clipboard', 'Ekspor Ringkasan JSON Lokal', 'Cetak PDF & Fallback Modal', 'Hapus Semua Data Lokal'
+      ],
+      15: [
+        'Cuci Tangan 6 Langkah WHO', 'Etika Batuk & Penggunaan Masker', '5 Kunci Keamanan Pangan', 'Pencegahan Keracunan Makanan', 'Pencegahan DBD / 3M Plus',
+        'Sanitasi Air Minum Bersih', 'Isolasi Mandiri Ringan Rumah', 'Persiapan Rawat Inap', 'Alur Informed Consent Medis', 'Hak & Kewajiban Pasien',
+        'Komunitas Penyakit Kronis', 'Glosarium: Anamnesis', 'Glosarium: Diagnosis Banding', 'Glosarium: Komorbid & Prognosis', 'Glosarium: Kontraindikasi',
+        'Kebijakan Privasi Zero-PII', 'Rujukan UU No. 27/2022 (PDP)', 'Rujukan Permenkes No. 24/2022', 'Sumber WHO/ICD/LOINC/BPOM', 'FAQ & Log Tinjauan Demo'
+      ]
+    };
+
+    const EXTRA_UNIQUE_TOPICS = {
+      1: [
+        'Ringkasan Modul Klinis KKO', 'Akses Cepat Kalkulator Mandiri', 'Panduan Cetak Doctor Brief', 'Integrasi Portofolio REZAWEB.ID', 'Kontak Darurat 112 & Kemenkes'
+      ],
+      2: [
+        'Nyeri Kepala Berdenyut Sebelah', 'Nyeri Dada Menjalar ke Rahang', 'Sesak Napas Saat Berbaring', 'Nyeri Perut Kiri Bawah', 'Muntah Cokelat / Hitam',
+        'Demam Naik Turun Mendadak', 'Mati Rasa Ujung Jari Tangan', 'Ruam Merah Gatal Menyeluruh', 'Sendi Lutut Bengkak & Hangat', 'Pusing Saat Berdiri Cepat',
+        'Nyeri Pinggang Sisi Kanan', 'Mata Merah Berair Mendadak', 'Bicara Kurang Jelas Tiba-Tiba', 'Skala Nyeri Ringan vs Berat', 'Riwayat Hipertensi & Triage',
+        'Riwayat Diabetes & Triage', 'Riwayat Asma & Triage', 'Riwayat Jantung & Triage', 'Alergi Obat & Triage', 'Penentuan Urgensi Mandiri vs IGD'
+      ],
+      3: [
+        'CPR Dewasa & Bantuan Napas', 'Heimlich Anak Sadar Tersedak', 'Back Blows Bayi Tersedak', 'Luka Bakar Kimia Cairan', 'Luka Bakar Sengatan Listrik',
+        'Balut Tekan Luka Berdarah', 'Posisi Pemulihan Pasca Pingsan', 'Kejang Demam Anak di Rumah', 'Kejang Umum & Keamanan Kepala', 'Tindakan Aman Saat Kejang',
+        'Pertolongan Reaksi Alergi Berat', 'Gigitan Ular & Imobilisasi', 'Luka Gigitan Anjing & Cuci Luka', 'Sengatan Serangga & Observasi', 'Mimisan Condong ke Depan',
+        'Keracunan Makanan Akut', 'Keracunan Zat Rumah Tangga', 'Pertolongan Korban Tenggelam', 'Tanda Awal Syok Hipovolemik', 'Sengatan Panas (Heatstroke)',
+        'Dehidrasi Berat & Rehidrasi', 'Hipotermia & Penghangatan Bertahap', 'Bidai Dasar Patah Tulang', 'Penanganan Keseleo PEACE & LOVE', 'Observasi Cedera Kepala Ringan',
+        'Benda Asing di Permukaan Mata', 'Benda Asing Telinga & Hidung', 'Serangan Asma Akut di Rumah', 'Hipoglikemia Berat & Gula Darah', 'Krisis Hipertensi & Evaluasi IGD'
+      ],
+      4: [
+        'RSUP Makassar CPI (Referensi)', 'RSUP Wahidin Sudirohusodo', 'RSUD Kota Makassar Daya', 'RSUD Haji Makassar', 'RS Tadjuddin Chalid',
+        'RS Ibnu Sina Makassar', 'RS Stella Maris Makassar', 'RS Siloam Makassar', 'RS Hermina Makassar', 'RS Awal Bros / Primaya',
+        'RS Bhayangkara Makassar', 'RS Pelamonia Makassar', 'RS Akademis Jaury Jusuf', 'RS Labuang Baji Makassar', 'RSIA Pertiwi Makassar',
+        'RSUD Sayang Rakyat', 'RS Hikmah Makassar', 'RS Islam Faisal', 'Puskesmas Tamalanrea', 'Puskesmas Panakkukang',
+        'Puskesmas Rappocini', 'Puskesmas Biringkanaya', 'Puskesmas Mariso & Mamajang', 'Klinik Pratama Pettarani', 'Apotek Jaringan 24 Jam',
+        'Lab Klinik & Tes Darah Pagi', 'IGD 24 Jam Area Makassar', 'Unit ICU, NICU & PICU', 'Layanan Hemodialisis RS', 'CT-Scan & MRI Faskes',
+        'Bank Darah & Kebutuhan Donor', 'Daftar Poli Spesialis Utama', 'Komparator 2–3 RS Makassar', 'Alur Rujukan FKTP ke FKTL', 'Berkas Rujukan & Jaminan'
+      ],
+      5: [
+        'Hipertensi Esensial', 'Penyakit Jantung Koroner', 'Angina Pektoris Stabil', 'Gagal Jantung Kronis', 'Fibrilasi Atrium / Aritmia',
+        'ISPA Ringan', 'Influenza Musiman', 'Asma Bronkial Terkontrol', 'PPOK (Penyakit Paru Obstruktif)', 'Tuberkulosis Paru',
+        'Pneumonia Komunitas', 'Bronkitis Akut', 'Rinitis Alergi Musiman', 'GERD / Refluks Asam', 'Gastritis Akut & Kronis',
+        'Tukak Lambung & Duodenum', 'Diare Infeksi Akut', 'Disentri Bakteri & Amuba', 'Konstipasi Fungsional', 'Hemoroid Interna & Eksterna',
+        'Batu Kandung Empedu', 'Hepatitis A Akut', 'Hepatitis B Kronis', 'Diabetes Melitus Tipe 2', 'Dislipidemia / Kolesterol Tinggi',
+        'Asam Urat / Gout Arthritis', 'Hipotiroidisme Dewasa', 'Hipertiroidisme Dewasa', 'Obesitas & Risiko Metabolik', 'Demam Berdarah Dengue (DBD)',
+        'Demam Tifoid', 'Malaria di Wilayah Endemik', 'Leptospirosis Pasca Banjir', 'Campak / Morbili', 'Cacar Air / Varisela',
+        'Herpes Zoster (Cacar Api)', 'Migrain dengan/Tanpa Aura', 'Sakit Kepala Tipe Tegang', 'Vertigo Posisional (BPPV)', 'Epilepsi Terkontrol',
+        'Neuropati Perifer Diabetes', 'Infeksi Saluran Kemih (ISK)', 'Batu Ginjal / Saluran Kemih', 'Pembesaran Prostat Jinak (BPH)', 'Penyakit Ginjal Kronis',
+        'Nyeri Punggung Bawah', 'Osteoartritis Sendi Lutut', 'Frozen Shoulder / Bahu Kaku', 'Anemia Kekurangan Zat Besi', 'Lupus Eritematosus Sistemik'
+      ],
+      6: [
+        'Paracetamol (Analgesik & Demam)', 'Ibuprofen (Anti-Nyeri NSAID)', 'Asam Mefenamat (Nyeri Akut)', 'Natrium Diklofenak (Inflamasi)', 'Antasida Penetral Asam',
+        'Omeprazole (Penekan Asam PPI)', 'Lansoprazole (Lambung)', 'Famotidine (H2-Blocker)', 'Cetirizine (Antialergi)', 'Loratadine (Antialergi Non-Kantuk)',
+        'CTM (Antihistamin Sedatif)', 'Domperidone (Mual & Muntah)', 'Ondansetron (Mual Resep)', 'Oralit Rehidrasi Cairan', 'Zinc Sulfat Diare Anak',
+        'Pseudoephedrine (Hidung Tersumbat)', 'Oxymetazoline Semprot Hidung', 'Ambroxol (Pengencer Dahak)', 'Asetilsistein (Mukolitik)', 'Dextromethorphan (Batuk Kering)',
+        'Amlodipine (Tekanan Darah)', 'Captopril (ACE-Inhibitor)', 'Candesartan (ARB Hipertensi)', 'Metformin (Gula Darah)', 'Glimepiride (Sulfonilurea)',
+        'Simvastatin (Kolesterol)', 'Atorvastatin (Kolesterol)', 'Allopurinol (Asam Urat)', 'Amoxicillin (Antibiotik Resep)', 'Azithromycin (Antibiotik Resep)',
+        'Ciprofloxacin (Antibiotik Resep)', 'Resistensi Antibiotik (AMR)', 'Duplikasi Zat Aktif Paracetamol', 'Duplikasi Obat Golongan NSAID', 'Interaksi NSAID & Pengencer Darah',
+        'Interaksi Antasida & Zat Besi', 'Interaksi Antasida & Antibiotik', 'Interaksi Paracetamol & Alkohol', 'Interaksi Buah/Jus & Statin', 'Interaksi Kafein & Dekongestan',
+        'Penyimpanan Suhu Ruang (<25°C)', 'Penyimpanan Suhu Dingin (2–8°C)', 'Beyond-Use Date Tetes Mata', 'Beyond-Use Date Sirup Kering', 'Pembuangan Obat Kedaluwarsa'
+      ],
+      7: [
+        'Kadar Hemoglobin (Hb)', 'Nilai Hematokrit (Ht)', 'Jumlah Leukosit Darah', 'Jumlah Trombosit Darah', 'Laju Endap Darah (LED)',
+        'Indeks Sel Merah (MCV/MCH)', 'Gula Darah Puasa (GDP)', 'Gula Darah 2 Jam Post-Prandial', 'Gula Darah Sewaktu (GDS)', 'Pemeriksaan HbA1c',
+        'Kolesterol Total Darah', 'Kolesterol LDL', 'Kolesterol HDL', 'Kadar Trigliserida', 'Asam Urat Darah',
+        'Kadar Ureum Ginjal', 'Kadar Kreatinin Serum', 'Estimasi Laju Filtrasi (eGFR)', 'Enzim Hati SGOT / AST', 'Enzim Hati SGPT / ALT',
+        'Bilirubin Total & Direk', 'Kadar Albumin Darah', 'Elektrolit Natrium (Na)', 'Elektrolit Kalium (K)', 'Elektrolit Klorida & Kalsium',
+        'Hormon Perangsang Tiroid (TSH)', 'Hormon Tiroid Bebas (FT4)', 'C-Reactive Protein (CRP)', 'Prokalsitonin Infeksi', 'Uji NS1 & IgM/IgG Dengue',
+        'Urinalisis Lengkap', 'Pemeriksaan Feses Rutin', 'Puasa & Faktor Pengganggu Lab', 'Persiapan X-Ray & USG', 'Persiapan CT-Scan, MRI & EKG'
+      ],
+      8: [
+        'Mual Muntah Awal Kehamilan', 'Hiperemesis Gravidarum', 'Suplemen Asam Folat Hamil', 'Flek Awal Trimester 1', 'Waspada Kehamilan Ektopik',
+        'Mudah Lelah Trimester 1', 'Perubahan Suasana Hati Hamil', 'Pemeriksaan USG Kehamilan Awal', 'Asupan Protein Ibu Hamil', 'Hindari Rokok & Alkohol Hamil',
+        'Anemia & Zat Besi Kehamilan', 'Kalsium & Vitamin D Kehamilan', 'Asam Lemak DHA Saat Hamil', 'Menghitung Gerakan Janin', 'Skrining Diabetes Gestasional',
+        'Nyeri Punggung Saat Hamil', 'Varises & Kram Kaki Hamil', 'Keputihan Kehamilan Normal vs Infeksi', 'Kesehatan Gusi Saat Hamil', 'Posisi Tidur Miring Kiri',
+        'Tanda Bahaya Preeklamsia', 'Sindrom HELLP & Eklamsia', 'Ketuban Pecah Sebelum Waktunya', 'Membedakan Kontraksi Asli vs Palsu', 'Gerakan Janin Berkurang',
+        'Posisi Janin Sungsang & Kepala', 'Checklist Tas Persalinan RS', 'Tanda Awal Persalinan Aktif', 'Memilih Fasilitas Bersalin', 'Pendamping Saat Persalinan',
+        'Inisiasi Menyusu Dini (IMD)', 'Perawatan Luka Jalan Lahir', 'Perawatan Luka Operasi Sesar', 'Perdarahan Pasca Persalinan', 'Demam pada Masa Nifas',
+        'Baby Blues vs Depresi Pascapersalinan', 'Jadwal Kontrol Masa Nifas', 'Gizi Seimbang Ibu Menyusui', 'Posisi & Perlekatan Menyusui', 'Payudara Bengkak & Mastitis',
+        'Perah & Simpan ASIP Aman', 'Mencegah Puting Lecet Menyusui', 'Kontrasepsi Pascasalin IUD/Implan', 'Kontrasepsi Pil Menyusui', 'Obat Aman Trimester 1',
+        'Pantangan NSAID Trimester 3', 'Antibiotik Aman Saat Hamil', 'Risiko Jamu Tanpa Pengawasan', 'Batas Kafein Ibu Hamil', 'Aktivitas Fisik Aman Kehamilan'
+      ],
+      9: [
+        'Imunisasi HB-0 Bayi Baru Lahir', 'Imunisasi BCG Pencegahan TBC', 'Imunisasi Polio Tetes (OPV)', 'Imunisasi Polio Suntik (IPV)', 'Imunisasi DPT-HB-Hib',
+        'Imunisasi PCV Pneumonia Anak', 'Imunisasi Rotavirus Diare Anak', 'Imunisasi Campak-Rubela (MR)', 'Imunisasi Lanjutan Anak', 'Vaksin Influenza Anak',
+        'Grafik Tumbuh Kembang Anak', 'Langkah Mencegah Stunting Anak', 'Pemantauan Lingkar Kepala Bayi', 'Memulai MPASI Usia 6 Bulan', 'Tekstur MPASI 6–8 Bulan',
+        'Tekstur MPASI 9–11 Bulan', 'Makanan Keluarga Anak 12+ Bulan', 'Alergi Protein Susu Sapi Anak', 'Intoleransi Laktosa pada Anak', 'Penanganan Demam pada Anak',
+        'Kejang Demam Sederhana Anak', 'Diare Anak & Cairan Oralit', 'Pemberian Zinc 10 Hari Diare', 'Tanda Dehidrasi pada Anak', 'Batuk Pilek / ISPA Anak',
+        'Sesak Napas & Tarikan Dinding Dada', 'Ruam Campak pada Anak', 'Ruam HFMD (Flu Singapura)', 'Ruam Roseola Infantum', 'Cacingan & Kebersihan Tangan',
+        'Merawat Gigi Susu Anak', 'Gizi Anak Usia Sekolah', 'Masa Pubertas & Kebersihan Diri', 'Anemia pada Remaja Putri', 'Kesehatan Layar & Gawai Anak'
+      ],
+      10: [
+        'Mencegah Jatuh di Rumah Lansia', 'Pencahayaan Aman Rumah Lansia', 'Alas Kaki Anti-Selip Lansia', 'Pegangan Tangan Kamar Mandi', 'Evaluasi Polifarmasi Lansia',
+        'Interaksi Obat Rutin Lansia', 'Mencegah Penyusutan Otot (Sarkopenia)', 'Kebutuhan Protein Harian Lansia', 'Mencegah Dehidrasi pada Lansia', 'Pengaturan Minum Air Lansia',
+        'Hipertensi pada Usia Lanjut', 'Hipotensi Saat Berdiri (Ortostatik)', 'Lupa Normal vs Demensia', 'Deteksi Dini Penurunan Kognitif', 'Osteoporosis & Kekuatan Tulang',
+        'Vitamin D & Kalsium Lansia', 'Inkontinensia Urin pada Lansia', 'Katarak & Gangguan Penglihatan', 'Gangguan Pendengaran Presbikusis', 'Mencegah Luka Tekan (Dekubitus)',
+        'Vaksinasi Influenza Lansia', 'Vaksinasi Pneumonia Lansia', 'Vaksinasi Herpes Zoster Lansia', 'Latihan Gerak Ringan Lansia', 'Keseimbangan Tubuh Lansia',
+        'Kesehatan Mulut & Gigi Lansia', 'Kualitas Tidur Usia Lanjut', 'Mengatasi Kesepian Lansia', 'Mencegah Caregiver Burnout', 'Jadwal Kontrol Rutin Lansia'
+      ],
+      11: [
+        'Mengenali Stres Kerja Akut', 'Gejala Kelelahan Emosional Burnout', 'Cemas Wajar vs Gangguan Cemas', 'Serangan Panik & Teknik Grounding', 'Tanda Depresi & Akses Bantuan',
+        'Batasan Kerja & Pemulihan Mental', 'Kebiasaan Tidur Sehat (Sleep Hygiene)', 'Mengatasi Sulit Tidur Ringan', 'Waspada Gangguan Tidur Apnea', 'Dampak Kafein terhadap Tidur',
+        'Teknik Pernapasan 4-7-8', 'Relaksasi Otot Progresif', 'Latihan Kesadaran Penuh (Mindfulness)', 'Mencatat Emosi & Refleksi Harian', 'Porsi Gizi Isi Piringku',
+        'Membaca Label Gula, Garam & Lemak', 'Dampak Minuman Manis Berlebih', 'Pola Makan Rendah Garam (DASH)', 'Kecukupan Serat Sayur & Buah', 'Hidrasi Harian saat Beraktivitas',
+        'Langkah Berhenti Merokok', 'Risiko Rokok Elektrik / Vape', 'Paparan Residu Asap Rokok', 'Posisi Ergonomis Meja & Kursi', 'Aturan Istirahat Mata 20-20-20',
+        'Peregangan Leher & Bahu di Kantor', 'Target Aktivitas Fisik Mingguan', 'Latihan Kekuatan Otot Inti', 'Mencegah Cedera saat Berolahraga', 'Mengatasi Jet Lag Perjalanan',
+        'Mabuk Perjalanan Darat/Laut/Udara', 'Persiapan Vaksinasi Perjalanan', 'Isi Kotak P3K saat Bepergian', 'Mengatur Durasi Layar Harian', 'Keseimbangan Waktu Kerja & Istirahat'
+      ],
+      12: [
+        'Dermatitis Kontak Alergi Kulit', 'Dermatitis Kontak Iritan Kulit', 'Eksim / Dermatitis Atopik', 'Infeksi Jamur Kulit (Tinea)', 'Skabies / Penyakit Kulit Menular',
+        'Jerawat / Akne Ringan-Sedang', 'Melasma & Bercak Gelap Kulit', 'Biduran / Urtikaria', 'Perlindungan Tabir Surya SPF/PA', 'Merawat Kulit Kering Sensitif',
+        'Mata Merah Infeksi Virus', 'Mata Merah Infeksi Bakteri', 'Mata Gatal / Konjungtivitis Alergi', 'Keluhan Mata Kering', 'Bintitan / Hordeolum Kelopak Mata',
+        'Tanda Bahaya Glaukoma Akut', 'Rabun Jauh / Miopia', 'Rabun Dekat / Presbiopia', 'Mata Silinder / Astigmatisme', 'Infeksi Liang Telinga Luar',
+        'Infeksi Telinga Tengah Akut', 'Radang Sinus (Sinusitis)', 'Radang Amandel (Tonsilitis)', 'Suara Serak / Laringitis', 'Mimisan Berulang pada Dewasa',
+        'Gigi Berlubang / Karies', 'Radang Gusi & Gusi Berdarah', 'Sariawan yang Tidak Kunjung Sembuh', 'Gigi Bungsu Tumbuh Miring', 'Alergi Makanan vs Intoleransi',
+        'Pilek Alergi Berkepanjangan', 'Pemahaman Dasar Tes Alergi', 'Sindrom Terowongan Karpal (CTS)', 'Radang Tendon & Nyeri Bahu', 'Keseleo Ligamen Pergelangan',
+        'Nyeri Tumit / Plantar Fasciitis', 'Kebisingan di Lingkungan Kerja', 'Debu Kerja & Alat Pelindung Diri', 'Mengangkat Beban secara Aman', 'Keamanan Bahan Kimia di Tempat Kerja'
+      ],
+      13: [
+        'IMT Acuan Asia-Pasifik', 'IMT Acuan Standar WHO', 'Kebutuhan Air Putih Harian', 'Kalori Basal (BMR)', 'Total Kebutuhan Kalori (TDEE)',
+        'Lingkar Pinggang & Risiko Metabolik', 'Riwayat Merokok (Pack-Years)', 'Hitung Usia Kehamilan (HPHT)', 'Perkiraan Hari Lahir (HPL)', 'Estimasi Masa Subur Edukatif',
+        'Gula Darah mg/dL ke mmol/L', 'Kolesterol mg/dL ke mmol/L', 'Suhu Tubuh Celsius ke Fahrenheit', 'Berat Badan kg ke Pound (lb)', 'Tinggi Badan cm ke Inci (in)',
+        'Jadwal Pengingat Obat Lokal', 'Pencatatan Tekanan Darah Lokal', 'Pencatatan Gula Darah Lokal', 'Pantauan Perubahan IMT Berkala', 'Cara Mengukur Tekanan Darah Akurat'
+      ],
+      14: [
+        'Ringkasan Kunjungan Dokter 1 Layar', 'Kronologi Gejala dari Triage', 'Pertanyaan untuk Dokter Umum', 'Pertanyaan untuk Dokter Anak', 'Pertanyaan untuk Dokter Obgyn',
+        'Pertanyaan untuk Dokter Penyakit Dalam', 'Pertanyaan untuk Dokter Jantung', 'Pertanyaan untuk Dokter Kulit & Jiwa', 'Catatan Obat yang Sedang Diminum', 'Catatan Alergi Obat & Makanan',
+        'Profil Anonim Dewasa, Anak & Lansia', 'Salin Ringkasan Doctor Brief', 'Unduh Ringkasan Siap Cetak', 'Pratinjau Cetak & Fallback Modal', 'Bersihkan Semua Data Lokal'
+      ],
+      15: [
+        '6 Langkah Cuci Tangan WHO', 'Etika Batuk & Pemakaian Masker', '5 Kunci Pangan Aman', 'Mencegah Keracunan Makanan', 'Gerakan 3M Plus Cegah DBD',
+        'Kualitas & Sanitasi Air Bersih', 'Isolasi Mandiri Ringan di Rumah', 'Persiapan Sebelum Rawat Inap', 'Informed Consent Tindakan Medis', 'Hak & Kewajiban Pasien Edukasi',
+        'Dukungan Komunitas Penyakit Kronis', 'Istilah Medis: Anamnesis', 'Istilah Medis: Diagnosis Banding', 'Istilah Medis: Komorbid & Prognosis', 'Istilah Medis: Kontraindikasi',
+        'Prinsip Privasi Zero-PII KKO', 'Acuan UU No. 27/2022 (PDP)', 'Acuan Permenkes No. 24/2022', 'Daftar Rujukan WHO, ICD & BPOM', 'FAQ & Tinjauan Konten Demo'
+      ]
+    };
+
+    const PAGE_QUOTAS = {
+      1: 25, 2: 30, 3: 35, 4: 35, 5: 50,
+      6: 45, 7: 35, 8: 50, 9: 35, 10: 30,
+      11: 35, 12: 40, 13: 20, 14: 15, 15: 20
+    };
+
+    const SOURCE_TAGS = {
+      1: 'Portal KKO • Demo REZAWEB.ID',
+      2: 'Kemenkes RI / Triage Edukasi',
+      3: 'Pedoman P3K & Darurat 112',
+      4: 'Simulasi Faskes Makassar (Des 2026)',
+      5: 'WHO ICD-10/ICD-11 (Edukasi)',
+      6: 'BPOM RI / ATC-INN (Edukasi)',
+      7: 'LOINC / Standar Lab Edukasi',
+      8: 'Kemenkes KIA / Edukasi',
+      9: 'IDAI / Jadwal Imunisasi Edukasi',
+      10: 'Geriatri & Rumah Aman Edukasi',
+      11: 'Gaya Hidup & Kesehatan Jiwa',
+      12: 'SNOMED CT Konsep Spesialis',
+      13: 'Kalkulator Mandiri (Simulasi)',
+      14: 'Dokumen Lokal Zero-PII',
+      15: 'UU No. 27/2022 & Permenkes 24/2022'
+    };
+
+    const KKO_DATA = (() => {
+      const list = [];
+      let seq = 1;
+
+      function buildSpecificGuidance(pageId, base, subtab) {
+        const b = base.toLowerCase();
+        let summary = `Panduan ringkas mengenai ${base} pada topik ${subtab}.`;
+        let actionStep = `Catat keluhan, durasi, dan pemicu terkait ${base} sebelum berkonsultasi.`;
+        let redFlags = '';
+        let drugGuidance = {
+          drugClass: 'Edukasi Umum',
+          examplesINN: 'Non-obat / sesuai evaluasi',
+          accessType: 'Non-obat',
+          fitNote: `Menyesuaikan kebutuhan spesifik pada ${base}.`,
+          avoidNote: 'Hindari swamedikasi berlebih atau mencampur obat tanpa membaca label.',
+          nonDrug: 'Istirahat cukup, hidrasi, dan pencatatan kronologi.'
+        };
+
+        if (pageId === 1) {
+          summary = `Pintasan fitur ${base} untuk navigasi cepat portal kesehatan KKO.`;
+          actionStep = `Gunakan pintasan Beranda atau tekan Ctrl+K untuk langsung menuju modul terkait.`;
+          drugGuidance = {
+            drugClass: 'Navigasi Portal',
+            examplesINN: 'Tidak menggunakan obat',
+            accessType: 'Non-obat',
+            fitNote: 'Memandu akses awal ke informasi edukasi yang tepat.',
+            avoidNote: 'Jangan memasukkan data pribadi nyata (NIK/BPJS asli) pada demo portofolio.',
+            nonDrug: 'Pilih mode Nyaman/Ringkas/Lansia sesuai kenyamanan baca.'
+          };
+        } else if (pageId === 2) {
+          summary = `Evaluasi awal ${base} (${subtab}) untuk menentukan tingkat urgensi perawatan.`;
+          actionStep = `Tandai zona nyeri pada peta tubuh SVG, ukur skala nyeri 0–10, dan cek komorbid Anda.`;
+          if (/dada|jantung/.test(b)) {
+            redFlags = 'Nyeri dada ditekan, menjalar ke lengan/rahang, sesak, atau keringat dingin → 112 / IGD.';
+            drugGuidance = {
+              drugClass: 'Darurat Kardiologi',
+              examplesINN: 'Aspirin hanya atas arahan darurat/IGD',
+              accessType: 'Resep Dokter',
+              fitNote: 'Penanganan nyeri dada harus dievaluasi dengan EKG dan tenaga medis.',
+              avoidNote: 'Jangan swamedikasi aspirin atau obat jantung tanpa arahan petugas darurat/IGD.',
+              nonDrug: 'Hentikan aktivitas, dudukkan tenang, longgarkan pakaian, hubungi 112.'
+            };
+          } else if (/sesak|asma|kelemahan/.test(b)) {
+            redFlags = 'Bibir kebiruan, bicara terputus-putus, atau kelemahan satu sisi tubuh → 112 / IGD.';
+            drugGuidance = {
+              drugClass: 'Bronkodilator Pelega (Inhaler)',
+              examplesINN: 'Salbutamol inhaler (milik pasien)',
+              accessType: 'Resep Dokter',
+              fitNote: 'Membantu membuka saluran napas pada pasien asma yang telah diresepkan.',
+              avoidNote: 'Hindari meminjam inhaler orang lain atau menunda ke IGD jika tidak membaik.',
+              nonDrug: 'Duduk tegak condong ke depan, jauhkan dari asap/debu pemicu.'
+            };
+          } else {
+            drugGuidance = {
+              drugClass: 'Analgesik / Antipiretik',
+              examplesINN: 'Paracetamol (bila demam/nyeri ringan)',
+              accessType: 'OTC',
+              fitNote: 'Meredakan nyeri ringan-sedang atau demam dengan iritasi lambung lebih rendah.',
+              avoidNote: 'Waspadai duplikasi paracetamol pada obat flu kombinasi; batasi dosis harian.',
+              nonDrug: 'Pantau suhu berkala, cukupi cairan, dan kirim kronologi ke Doctor Brief.'
+            };
+          }
+        } else if (pageId === 3) {
+          summary = `Langkah pertolongan pertama darurat untuk kasus ${base} sebelum bantuan medis tiba.`;
+          actionStep = `Amankan lingkungan, hubungi 112 jika mengancam nyawa, dan ikuti timer P3K 2 menit.`;
+          redFlags = 'Tidak bernapas, penurunan kesadaran, perdarahan tak terkendali, atau kejang >5 menit → 112.';
+          if (/tersedak|pingsan|cpr|kejang/.test(b)) {
+            drugGuidance = {
+              drugClass: 'Tindakan Fisik Darurat',
+              examplesINN: 'Tidak diberikan obat minum',
+              accessType: 'Non-obat',
+              fitNote: 'Fokus utama adalah membuka jalan napas, Heimlich, atau posisi pemulihan aman.',
+              avoidNote: 'Dilarang memberi minum/obat oral atau memasukkan benda ke mulut saat kejang/pingsan.',
+              nonDrug: 'Miringkan tubuh (posisi pemulihan), lindungi kepala, dan catat durasi kejadian.'
+            };
+          } else if (/luka bakar/.test(b)) {
+            drugGuidance = {
+              drugClass: 'Perawatan Luka Topikal',
+              examplesINN: 'Air mengalir + gel hidrogel / kasa steril',
+              accessType: 'OTC',
+              fitNote: 'Menurunkan panas jaringan kulit dan melindungi luka ringan dari gesekan.',
+              avoidNote: 'Jangan oleskan pasta gigi, mentega, kopi, kecap, atau es batu langsung ke luka.',
+              nonDrug: 'Aliri air suhu ruang 10–20 menit, lepas perhiasan di sekitar area luka.'
+            };
+          } else {
+            drugGuidance = {
+              drugClass: 'Stabilisasi Darurat IGD',
+              examplesINN: 'Oksigen / protokol emergensi RS',
+              accessType: 'Resep Dokter',
+              fitNote: 'Kasus gawat darurat memerlukan stabilisasi cepat oleh tim medis profesional.',
+              avoidNote: 'Jangan menunda keberangkatan ke IGD atau melakukan swamedikasi tanpa arahan.',
+              nonDrug: 'Tenangkan pasien, catat waktu awal gejala (terutama untuk stroke FAST).'
+            };
+          }
+        } else if (pageId === 4) {
+          summary = `Profil referensi fasilitas kesehatan ${base} (${subtab}) untuk area Makassar.`;
+          actionStep = `Periksa jam operasional, ketersediaan IGD 24 jam, dan siapkan berkas rujukan/KIS jika non-darurat.`;
+          drugGuidance = {
+            drugClass: 'Layanan Farmasi & Penunjang',
+            examplesINN: 'Apotek / Farmasi RS / Lab',
+            accessType: 'Non-obat',
+            fitNote: 'Memudahkan akses obat resep, cairan infus darurat, dan pemeriksaan penunjang.',
+            avoidNote: 'Selalu verifikasi ketersediaan layanan & jadwal praktik langsung ke faskes.',
+            nonDrug: 'Gunakan tombol Buka Peta atau Salin Shareloc untuk navigasi.'
+          };
+        } else if (pageId === 5) {
+          summary = `Ringkasan penyakit ${base} (${subtab}) dengan rujukan edukatif ICD-10.`;
+          actionStep = `Kenali pemicu utama, pisahkan gejala ringan vs tanda bahaya, dan catat riwayat obat.`;
+          if (/gerd|gastritis/.test(b)) {
+            drugGuidance = {
+              drugClass: 'Antasida / H2-Blocker / PPI',
+              examplesINN: 'Antasida, Famotidine, Omeprazole',
+              accessType: 'OTC',
+              fitNote: 'Menetralkan atau menekan produksi asam lambung untuk meredakan nyeri ulu hati.',
+              avoidNote: 'Hindari NSAID (ibuprofen/asam mefenamat) karena dapat memperparah iritasi lambung.',
+              nonDrug: 'Makan porsi kecil tapi sering, hindari langsung berbaring 2–3 jam setelah makan.'
+            };
+          } else if (/hipertensi|pjk|angina|dm|tbc/.test(b)) {
+            redFlags = /pjk|angina/.test(b) ? 'Nyeri dada berulang saat istirahat atau sesak berat → segera ke IGD.' : '';
+            drugGuidance = {
+              drugClass: 'Terapi Kronis Terkontrol',
+              examplesINN: 'Amlodipine / Metformin / OAT (sesuai diagnosis)',
+              accessType: 'Resep Dokter',
+              fitNote: 'Mengontrol tekanan darah, gula darah, atau infeksi kronis secara stabil.',
+              avoidNote: 'Jangan menghentikan atau mengubah dosis obat rutin tanpa persetujuan dokter.',
+              nonDrug: 'Kontrol rutin, diet rendah garam/gula, dan pemantauan mandiri di rumah.'
+            };
+          } else {
+            redFlags = /dbd|dengue/.test(b) ? 'Mimisan, gusi berdarah, nyeri perut hebat, atau muntah terus-menerus → segera ke IGD.' : '';
+            drugGuidance = {
+              drugClass: 'Simptomatik / Evaluasi Medis',
+              examplesINN: 'Paracetamol / Oralit / Antihistamin sesuai gejala',
+              accessType: 'OTC',
+              fitNote: 'Membantu meredakan gejala awal sambil memantau perkembangan kondisi.',
+              avoidNote: 'Antibiotik hanya untuk infeksi bakteri atas resep dokter — bukan untuk flu/virus.',
+              nonDrug: 'Cukup istirahat, perbanyak cairan, dan periksa bila tidak membaik.'
+            };
+          }
+        } else if (pageId === 6) {
+          summary = `Panduan keamanan penggunaan obat ${base} (${subtab}), termasuk interaksi dan penyimpanan.`;
+          actionStep = `Baca label komposisi zat aktif, cek aturan pakai, dan periksa tanggal kedaluwarsa.`;
+          redFlags = /duplikasi|insulin/.test(b) ? 'Ruam seluruh tubuh, bengkak wajah/bibir, atau sesak setelah minum obat → segera IGD.' : '';
+          drugGuidance = {
+            drugClass: /nsaid|ibuprofen|mefenamat/.test(b) ? 'NSAID (Anti-Inflamasi)' : (/antasida|ppi/.test(b) ? 'Pelindung Lambung' : 'Farmakoterapi INN'),
+            examplesINN: base,
+            accessType: /amlodipine|metformin/.test(b) ? 'Resep Dokter' : 'OTC',
+            fitNote: 'Gunakan hanya sesuai indikasi label atau petunjuk apoteker/dokter.',
+            avoidNote: 'Waspadai duplikasi zat aktif (mis. paracetamol + obat flu) & interaksi antasida dengan zat besi.',
+            nonDrug: 'Simpan di tempat kering sejuk, perhatikan beyond-use date setelah kemasan dibuka.'
+          };
+        } else if (pageId === 7) {
+          summary = `Cara membaca & persiapan pemeriksaan ${base} (${subtab}) sebagai panduan edukasi.`;
+          actionStep = `Pastikan syarat persiapan (puasa 8–12 jam, hidrasi, atau lepas benda logam untuk MRI).`;
+          redFlags = /trombosit|gula darah/.test(b) ? 'Nilai ekstrem (mis. gula >400 mg/dL atau trombosit turun tajam) wajib segera ke dokter/IGD.' : '';
+          drugGuidance = {
+            drugClass: 'Persiapan Pemeriksaan',
+            examplesINN: 'Media kontras radiologi (bila diinstruksikan)',
+            accessType: 'Non-obat',
+            fitNote: 'Evaluasi hasil lab harus dipadukan dengan kondisi klinis oleh dokter pemeriksa.',
+            avoidNote: 'Tanyakan ke dokter apakah obat diabetes/pengencer darah perlu dijeda sebelum tes/kontras.',
+            nonDrug: 'Bawa catatan hasil lab sebelumnya sebagai pembanding tren.'
+          };
+        } else if (pageId === 8) {
+          summary = `Panduan kesehatan ibu & kehamilan terkait ${base} pada tahap ${subtab}.`;
+          actionStep = `Catat keluhan pada buku KIA, pantau gerakan janin, dan hadir sesuai jadwal ANC.`;
+          redFlags = /flek|preeklamsia|kontraksi/.test(b) ? 'Perdarahan banyak, sakit kepala hebat, pandangan kabur, atau gerakan janin berkurang → IGD.' : '';
+          drugGuidance = {
+            drugClass: 'Suplemen Kehamilan / ANC',
+            examplesINN: 'Asam folat, Zat Besi (Fe), Kalsium',
+            accessType: 'OTC',
+            fitNote: 'Mendukung pertumbuhan janin dan mencegah anemia selama kehamilan.',
+            avoidNote: 'Hindari NSAID pada trimester akhir dan jangan minum jamu/obat bebas tanpa izin dokter kandungan.',
+            nonDrug: 'Istirahat miring kiri, makan bergizi seimbang, cukupi cairan harian.'
+          };
+        } else if (pageId === 9) {
+          summary = `Edukasi kesehatan anak & remaja mengenai ${base} (${subtab}).`;
+          actionStep = `Pantau kurva pertumbuhan, asupan cairan, dan suhu tubuh anak secara berkala.`;
+          redFlags = /demam|kejang|diare/.test(b) ? 'Anak tampak lemas, tidak mau minum, sesak/tarikan dinding dada, atau kejang → segera IGD.' : '';
+          drugGuidance = {
+            drugClass: 'Terapi Dasar Anak',
+            examplesINN: 'Paracetamol sirup, Oralit & Zinc (diare)',
+            accessType: 'OTC',
+            fitNote: 'Menurunkan demam dan mencegah dehidrasi dengan dosis sesuai berat badan anak.',
+            avoidNote: 'Hindari obat batuk-pilek kombinasi pada balita & jangan beri aspirin pada anak demam.',
+            nonDrug: 'Kompres hangat saat demam, teruskan ASI/cairan, pastikan jadwal imunisasi lengkap.'
+          };
+        } else if (pageId === 10) {
+          summary = `Panduan perawatan lansia & geriatri terkait ${base} (${subtab}).`;
+          actionStep = `Tinjau ulang seluruh obat rutin (polifarmasi) dan audit keamanan pencahayaan/lantai rumah.`;
+          redFlags = /jatuh|demensia/.test(b) ? 'Jatuh dengan cedera kepala atau bingung mendadak (delirium) → segera ke IGD.' : '';
+          drugGuidance = {
+            drugClass: 'Geriatri & Review Polifarmasi',
+            examplesINN: 'Kalsium + Vitamin D (sesuai kebutuhan)',
+            accessType: 'Resep Dokter',
+            fitNote: 'Menjaga kesehatan tulang dan mencegah interaksi antar banyak obat rutin.',
+            avoidNote: 'Waspadai obat dengan efek sedasi/mengantuk atau penurun tensi mendadak (risiko jatuh).',
+            nonDrug: 'Gunakan kotak pil harian, bantu hidrasi terjadwal, dan dampingi saat berjalan di kamar mandi.'
+          };
+        } else if (pageId === 11) {
+          summary = `Panduan kesehatan mental, tidur & gaya hidup mengenai ${base} (${subtab}).`;
+          actionStep = `Terapkan teknik relaksasi napas 4-7-8, evaluasi pemicu stres, dan atur rutinitas tidur konsisten.`;
+          redFlags = /depresi|hotline|panik/.test(b) ? 'Pikiran menyakiti diri sendiri atau serangan panik tak terkendali → hubungi 112 / tenaga profesional.' : '';
+          drugGuidance = {
+            drugClass: 'Intervensi Perilaku',
+            examplesINN: 'CBT-I & sleep hygiene (obat tidur wajib resep)',
+            accessType: 'Non-obat',
+            fitNote: 'Pendekatan non-obat adalah lini pertama untuk stres ringan dan insomnia awal.',
+            avoidNote: 'Jangan menggunakan obat penenang atau obat tidur keras tanpa resep dokter/psikiater.',
+            nonDrug: 'Kurangi kafein sore, batasi layar 1 jam sebelum tidur, lakukan peregangan ringan.'
+          };
+        } else if (pageId === 12) {
+          summary = `Informasi spesialisasi organ lanjutan mengenai ${base} (${subtab}).`;
+          actionStep = `Identifikasi faktor pemicu di lingkungan/kerja dan hindari menggaruk atau mengucek area sensitif.`;
+          if (/konjungtivitis|mata kering/.test(b)) {
+            drugGuidance = {
+              drugClass: 'Pelumas Mata Topikal',
+              examplesINN: 'Artificial tears bebas pengawet',
+              accessType: 'OTC',
+              fitNote: 'Melembapkan permukaan mata dan meredakan rasa perih akibat layar atau debu.',
+              avoidNote: 'Hindari tetes mata steroid tanpa resep dokter karena berisiko meningkatkan tekanan bola mata.',
+              nonDrug: 'Terapkan aturan 20-20-20 dan jangan berbagi handuk saat mata merah.'
+            };
+          } else if (/dermatitis|jamur|jerawat/.test(b)) {
+            drugGuidance = {
+              drugClass: 'Emolien / Topikal',
+              examplesINN: 'Pelembap ceramide, Hidrokortison topikal',
+              accessType: 'OTC',
+              fitNote: 'Memperbaiki sawar kulit kering dan meredakan peradangan/gatal ringan.',
+              avoidNote: 'Hindari mengoles krim steroid kuat pada wajah atau lipatan tanpa petunjuk dokter.',
+              nonDrug: 'Gunakan sabun lembut bebas pewangi dan mandi air suam-suam kuku.'
+            };
+          } else {
+            drugGuidance = {
+              drugClass: 'Terapi Spesialis THT / Gigi / Ortopedi',
+              examplesINN: 'Bilas salin hidung / Analgesik ringan',
+              accessType: 'OTC',
+              fitNote: 'Meredakan iritasi lokal sementara sambil menilai kebutuhan rujukan spesialis.',
+              avoidNote: 'Jangan menunda pemeriksaan bila muncul nyeri hebat, nanah, atau gangguan pendengaran.',
+              nonDrug: 'Terapkan ergonomi meja kerja, gunakan APD kerja, dan jaga kebersihan gigi.'
+            };
+          }
+        } else if (pageId === 13) {
+          summary = `Panduan kalkulator & tracker mandiri ${base} untuk pemantauan harian.`;
+          actionStep = `Masukkan angka terbaru Anda dan simpan catatan secara lokal untuk bahan diskusi saat kontrol.`;
+          redFlags = /tekanan darah/.test(b) ? 'Tensi ≥180/120 mmHg disertai nyeri dada/sesak/sakit kepala hebat → segera IGD.' : '';
+          drugGuidance = {
+            drugClass: 'Alat Ukur & Tracker',
+            examplesINN: 'Tidak menggunakan obat',
+            accessType: 'Non-obat',
+            fitNote: 'Membantu melihat tren antropometri, hidrasi, dan tekanan darah secara objektif.',
+            avoidNote: 'Jangan mengubah dosis obat berdasarkan 1 kali hasil kalkulator atau pengukuran mandiri.',
+            nonDrug: 'Ukur tensi setelah duduk tenang 5 menit dengan posisi lengan sejajar jantung.'
+          };
+        } else if (pageId === 14) {
+          summary = `Fitur pengelolaan dokumen lokal ${base} untuk menyusun ringkasan sebelum ke dokter.`;
+          actionStep = `Sematkan kartu edukasi relevan, isi obat aktif/alergi, lalu salin atau cetak lembar Doctor Brief.`;
+          drugGuidance = {
+            drugClass: 'Pencatatan Zero-PII',
+            examplesINN: 'Catat nama generik obat rutin',
+            accessType: 'Non-obat',
+            fitNote: 'Membantu dokter mengenali risiko duplikasi atau interaksi obat lebih cepat.',
+            avoidNote: 'Jangan menyertakan NIK atau nomor identitas asli pada catatan demo lokal.',
+            nonDrug: 'Gunakan tombol Hapus Semua Data setelah selesai mencoba di perangkat bersama.'
+          };
+        } else {
+          summary = `Edukasi sanitasi, pencegahan, dan tata kelola privasi ${base} (${subtab}).`;
+          actionStep = `Terapkan kebiasaan bersih (cuci tangan 6 langkah, 3M Plus) dan pahami hak privasi zero-PII.`;
+          drugGuidance = {
+            drugClass: 'Pencegahan & Sanitasi',
+            examplesINN: 'Sabun & air mengalir / Hand rub',
+            accessType: 'Non-obat',
+            fitNote: 'Memutus rantai penularan penyakit lebih efektif sebelum membutuhkan pengobatan.',
+            avoidNote: 'Hindari penggunaan disinfektan secara tidak tepat pada makanan atau kulit.',
+            nonDrug: 'Terapkan 5 kunci pangan aman dan tutup tempat penampungan air (3M Plus).'
+          };
+        }
+
+        return { summary, actionStep, redFlags, drugGuidance };
+      }
+
+      // Hanya bangun entri unik terverifikasi (tanpa kloning / padding "— Panduan #2")
+      PAGES.forEach(p => {
+        const subs = SUBTAB_SEEDS[p.id] || ['Umum'];
+        const quota = PAGE_QUOTAS[p.id] || 20;
+        const rawPool = [...(TOPIC_SEEDS[p.id] || []), ...(EXTRA_UNIQUE_TOPICS[p.id] || []), p.title];
+        const uniqueTopics = [...new Set(rawPool)].slice(0, quota);
+        uniqueTopics.forEach((base, i) => {
+          const id = `KKO-${String(seq).padStart(3, '0')}`;
+          const subtab = subs[i % subs.length];
+          const g = buildSpecificGuidance(p.id, base, subtab);
+          list.push({
+            id,
+            page: p.id,
+            subtab,
+            title: base,
+            summary: g.summary,
+            actionStep: g.actionStep,
+            redFlags: g.redFlags,
+            drugGuidance: g.drugGuidance,
+            sourceTag: SOURCE_TAGS[p.id] || 'Edukasi KKO'
+          });
+          seq++;
+        });
+      });
+      return list;
+    })();
+
+    // =========================================================================
+    // 3. STATE & LOCALSTORAGE (ZERO-PII)
+    // =========================================================================
+    const STORAGE_KEY = 'kko_portfolio_state_v3';
+    const DEFAULT_STATE = {
+      page: 1,
+      mode: 'nyaman',
+      profile: 'Dewasa',
+      subtab: 'Semua',
+      inlineQ: '',
+      limit: 12,
+      triage: { view: 'front', bodyPart: 'Kepala', mainSymptom: 'Pusing ringan', duration: '1–3 hari', pattern: 'Akut', pain: 3, secondary: [], comorbid: [], redFlag: false, urgency: 'Mandiri', updatedAt: '' },
+      p3kTab: 'Jantung',
+      compareIds: ['f1', 'f2'],
+      faskesQuery: '',
+      faskesCoords: null,
+      faskesStatus: '',
+      visitType: 'IGD Darurat',
+      prepChecks: {},
+      icdTone: 'awam',
+      dupMeds: ['Paracetamol 500 mg'],
+      pregStage: 'Trimester 1',
+      fallChecks: [true, false, true, false],
+      reminders: [{ id: 1, name: 'Vitamin D3 (Contoh)', time: '08:00', done: false }],
+      bpLogs: [{ id: 1, date: '25 Des', sys: 120, dia: 80, note: 'Contoh normal' }],
+      pinnedBrief: [],
+      history: [],
+      qaHistory: [],
+      brief: { activeMeds: 'Tidak ada / Belum diisi', allergies: 'Tidak ada diketahui' }
+    };
+
+    let state = (() => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        return { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...parsed };
+      } catch {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    })();
+
+    let p3kTimerInterval = null;
+    let p3kSecLeft = 120;
+    let breathInterval = null;
+    let toastTimer = null;
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      updateBriefBadge();
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    // =========================================================================
+    // 4. NAVIGASI, SIDEBAR & MODE TAMPILAN
+    // =========================================================================
+    function renderSidebar() {
+      const nav = document.getElementById('sidebarNav');
+      if (!nav) return;
+      nav.innerHTML = PAGES.map(p => {
+        const active = state.page === p.id;
+        const pageCount = KKO_DATA.filter(x => x.page === p.id).length;
+        return `
+          <button onclick="navigateTo(${p.id})" class="nav-btn w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-left text-xs font-semibold transition relative ${active ? 'bg-teal-50 text-kko-deep font-bold' : 'text-slate-600 hover:bg-slate-100 hover:text-kko-deep'}">
+            ${active ? '<span class="absolute left-0 top-1.5 bottom-1.5 w-1 rounded-r bg-kko-teal"></span>' : ''}
+            <span class="flex items-center gap-2.5 min-w-0">
+              <svg class="w-4 h-4 shrink-0 ${active ? 'text-kko-teal' : 'text-slate-400'}" viewBox="0 0 24 24" fill="${active ? 'rgba(20,145,155,0.16)' : 'none'}" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${p.icon}</svg>
+              <span class="nav-label truncate">${p.id}. ${p.short}</span>
+            </span>
+            <span class="nav-count text-[10px] font-bold px-1.5 py-0.5 rounded-md tabular-nums ${active ? 'bg-kko-teal text-white' : 'bg-slate-100 text-slate-500'}">${pageCount}</span>
+          </button>`;
+      }).join('');
+      const ps = document.getElementById('sidebarProfileSelect');
+      if (ps) ps.value = state.profile;
+    }
+
+    function navigateTo(pageId) {
+      const p = PAGES.find(x => x.id === pageId) || PAGES[0];
+      state.page = p.id;
+      state.subtab = 'Semua';
+      state.inlineQ = '';
+      state.limit = 12;
+      saveState();
+      const pageCount = KKO_DATA.filter(x => x.page === p.id).length;
+      const ht = document.getElementById('headerPageTitle');
+      const hs = document.getElementById('headerPageSubtitle');
+      if (ht) ht.textContent = p.title;
+      if (hs) hs.textContent = `Halaman ${p.id} dari ${PAGES.length} • ${pageCount} entri unik terverifikasi`;
+      renderSidebar();
+      renderPage(p.id);
+      toggleMobileSidebar(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileSidebar(show) {
+      const sb = document.getElementById('sidebar');
+      const bd = document.getElementById('mobileBackdrop');
+      if (!sb || !bd) return;
+      if (show) { sb.classList.remove('-translate-x-full'); bd.classList.remove('hidden'); }
+      else { sb.classList.add('-translate-x-full'); bd.classList.add('hidden'); }
+    }
+
+    function toggleDesktopSidebar() {
+      const sb = document.getElementById('sidebar');
+      if (sb) sb.classList.toggle('sidebar-collapsed');
+    }
+
+    function setDisplayMode(mode) {
+      state.mode = mode;
+      document.documentElement.setAttribute('data-mode', mode);
+      document.querySelectorAll('[data-mode-btn]').forEach(btn => {
+        const active = btn.getAttribute('data-mode-btn') === mode;
+        btn.className = `px-2.5 py-1.5 rounded-lg transition ${active ? 'bg-white text-kko-deep shadow-sm font-bold' : 'text-slate-500 hover:text-kko-deep'}`;
+      });
+      saveState();
+    }
+
+    function setProfile(val) {
+      state.profile = val;
+      saveState();
+      showToast(`Profil anonim diubah ke: ${val}`, 'info');
+    }
+
+    function updateBriefBadge() {
+      const b = document.getElementById('briefBadgeCount');
+      if (b) b.textContent = String(state.pinnedBrief.length);
+    }
+
+    function pinToBrief(id) {
+      const item = KKO_DATA.find(x => x.id === id);
+      if (!item) return;
+      if (state.pinnedBrief.some(x => x.id === id)) {
+        return showToast(`${id} sudah ada di Doctor Brief.`, 'info');
+      }
+      state.pinnedBrief.unshift({ id: item.id, title: item.title, page: item.page });
+      saveState();
+      showToast(`${id} dikirim ke Doctor Brief!`, 'success');
+    }
+
+    function unpinFromBrief(id) {
+      state.pinnedBrief = state.pinnedBrief.filter(x => x.id !== id);
+      saveState();
+      renderPage(state.page);
+    }
+
+    // =========================================================================
+    // 5. PENCARIAN GLOBAL (CTRL+K), MODAL HAPUS, TOAST & CLIPBOARD
+    // =========================================================================
+    function openSearchModal() {
+      const m = document.getElementById('searchModal');
+      if (!m) return;
+      m.classList.remove('hidden'); m.classList.add('flex');
+      const inp = document.getElementById('globalSearchInput');
+      if (inp) { inp.value = ''; setTimeout(() => inp.focus(), 40); }
+      renderSearchResults('');
+    }
+    function closeSearchModal() {
+      const m = document.getElementById('searchModal');
+      if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+    }
+    function renderSearchResults(query) {
+      const box = document.getElementById('globalSearchResults');
+      const meta = document.getElementById('globalSearchMeta');
+      if (!box || !meta) return;
+      const q = (query || '').trim().toLowerCase();
+      const matches = !q ? KKO_DATA.slice(0, 15) : KKO_DATA.filter(x => (x.id + ' ' + x.title + ' ' + x.summary + ' ' + x.subtab).toLowerCase().includes(q));
+      meta.textContent = q ? `Ditemukan ${matches.length} hasil dari ${KKO_DATA.length} entri KKO_DATA.` : `Menampilkan 15 entri awal dari ${KKO_DATA.length} entri. Ketik untuk mencari...`;
+      box.innerHTML = matches.slice(0, 40).map(item => `
+        <div class="p-2.5 hover:bg-slate-50 rounded-xl flex items-center justify-between gap-3 cursor-pointer" onclick="closeSearchModal(); navigateTo(${item.page}); openDetailDrawer('${item.id}');">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2"><span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-teal-50 text-kko-teal">${item.id}</span><strong class="text-xs text-kko-deep truncate">${escapeHtml(item.title)}</strong></div>
+            <div class="text-[11px] text-slate-500 truncate mt-0.5">Hal. ${item.page} • ${escapeHtml(item.subtab)}</div>
+          </div>
+          <span class="text-[10px] font-bold text-kko-teal shrink-0">Buka →</span>
+        </div>`).join('') || `<div class="p-6 text-center text-xs text-slate-500">Tidak ada hasil untuk "${escapeHtml(q)}".</div>`;
+    }
+
+    document.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearchModal(); }
+      if (e.key === 'Escape') { closeSearchModal(); closeDetailDrawer(); closeClearModal(); closePrintModal(); }
+    });
+
+    function askClearAll() {
+      const m = document.getElementById('clearModal');
+      if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+    }
+    function closeClearModal() {
+      const m = document.getElementById('clearModal');
+      if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+    }
+    function executeClearAll() {
+      try { localStorage.removeItem(STORAGE_KEY); } catch {}
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      closeClearModal();
+      setDisplayMode(state.mode);
+      updateBriefBadge();
+      navigateTo(1);
+      showToast('Semua data lokal berhasil dihapus.', 'success');
+    }
+
+    function showToast(msg, type = 'info') {
+      const c = document.getElementById('toastContainer');
+      if (!c) return;
+      if (toastTimer) clearTimeout(toastTimer);
+      const colors = { success: 'bg-emerald-700 text-white', warn: 'bg-amber-600 text-white', info: 'bg-kko-deep text-white' };
+      c.innerHTML = `<div class="px-4 py-2.5 rounded-xl shadow-xl text-xs font-bold ${colors[type] || colors.info} page-enter">${escapeHtml(msg)}</div>`;
+      toastTimer = setTimeout(() => { c.innerHTML = ''; }, 2800);
+    }
+
+    function copyText(text, okMsg = 'Teks berhasil disalin!') {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select(); document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(okMsg, 'success');
+      } catch {
+        showToast('Gagal menyalin otomatis.', 'warn');
+      }
+    }
+
+    // =========================================================================
+    // 6. ANIMASI COUNT-UP (EASEOUTCUBIC)
+    // =========================================================================
+    function animateCountUp(el, target, decimals = 0, suffix = '') {
+      if (!el) return;
+      const start = 0, dur = 520, t0 = performance.now();
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce) { el.textContent = Number(target).toFixed(decimals) + suffix; return; }
+      const step = now => {
+        const p = Math.min(1, (now - t0) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = (start + (target - start) * eased).toFixed(decimals) + suffix;
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+
+    function runCountUps() {
+      document.querySelectorAll('[data-countup]').forEach(el => {
+        const val = Number(el.getAttribute('data-countup') || 0);
+        const suf = el.getAttribute('data-suffix') || '';
+        animateCountUp(el, val, 0, suf);
+      });
+    }
+
+    // =========================================================================
+    // 7. ILUSTRASI SVG EDITORIAL PER HALAMAN & KOTAK TANYA CEPAT (INSTANT Q&A)
+    // =========================================================================
+    const QA_CHIPS = {
+      1: ['Cara cek gejala', 'Apa itu zero-PII', 'Integrasi RME/API klien', 'Batas simulasi REZAWEB', 'Waspada DBD', 'Nomor darurat 112'],
+      2: ['Nyeri dada menjalar', 'Arti skala nyeri 8', 'Komorbid hipertensi', 'Sesak napas berat', 'Pusing & demam 3 hari', 'Kapan harus ke IGD'],
+      3: ['Gejala stroke FAST', 'Luka bakar tersiram air panas', 'P3K tersedak', 'Kejang anak', 'Pertolongan pingsan', 'Mimisan tidak berhenti'],
+      4: ['RS dengan IGD 24 jam', 'Alur rujukan BPJS', 'Berkas ke rumah sakit', 'Puskesmas Makassar', 'RS dekat Tamalanrea', 'Cara shareloc faskes'],
+      5: ['Kode ICD-10 hipertensi', 'Gejala GERD', 'Tanda DBD', 'Vertigo berputar', 'Asma kambuh', 'DM tipe 2'],
+      6: ['Duplikasi paracetamol', 'Jeda antasida & obat lain', 'Simpan insulin', 'Buang obat kedaluwarsa', 'Interaksi NSAID & darah', 'Antibiotik harus habis'],
+      7: ['Normal gula darah puasa', 'Batas kolesterol total', 'Persiapan USG abdomen', 'Arti HbA1c', 'Persiapan CT-Scan kontras', 'Cek trombosit DBD'],
+      8: ['Mual muntah trimester 1', 'Tanda preeklamsia', 'Tas persalinan RS', 'Jadwal kontrol nifas', 'Flek awal kehamilan', 'Penyimpanan ASIP'],
+      9: ['Jadwal imunisasi dasar', 'Tekstur MPASI 6 bulan', 'Diare anak oralit zinc', 'Demam anak bahaya', 'Kejang demam anak', 'Cegah stunting'],
+      10: ['Cegah jatuh lansia', 'Polifarmasi lansia', 'Kebutuhan cairan lansia', 'Tanda demensia', 'Hipotensi ortostatik', 'Tips caregiver'],
+      11: ['Napas 4-7-8', 'Tanda burnout kerja', 'Susah tidur insomnia', 'Aturan mata 20-20-20', 'Cemas vs serangan panik', 'Gizi Isi Piringku'],
+      12: ['Alergi vs intoleransi', 'Mata kering layar', 'Sinusitis & hidung mampet', 'Nyeri pergelangan kerja', 'Dermatitis kontak', 'Karies & gusi berdarah'],
+      13: ['Normal IMT Asia-Pasifik', 'Cara hitung cairan harian', 'Konversi gula darah', 'Usia kehamilan HPHT', 'Hitung BMR & TDEE', 'Cara pakai tracker tensi'],
+      14: ['Cara salin Doctor Brief', 'Hapus semua data lokal', 'Ekspor JSON', 'Profil anonim', 'Integrasi demo ke RME', 'Cara cetak PDF'],
+      15: ['Cuci tangan 6 langkah', 'Arti istilah anamnesis', 'Dasar hukum zero-PII', 'Tanggal tinjauan demo', 'Siapa REZAWEB.ID', 'Pencegahan 3M Plus']
+    };
+
+    const RED_FLAG_TERMS = ['nyeri dada','sesak','stroke','perdarahan','kejang','pingsan','bunuh diri','anafilaksis','tidak sadar','lumpuh','mencong'];
+
+    const PAGE_PHOTOS = {
+      1: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=900&q=70',
+      2: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=70',
+      3: 'https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=900&q=70',
+      4: 'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=900&q=70',
+      5: 'https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?auto=format&fit=crop&w=900&q=70',
+      6: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=900&q=70',
+      7: 'https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=900&q=70',
+      8: 'https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&w=900&q=70',
+      9: 'https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=900&q=70',
+      10: 'https://images.unsplash.com/photo-1516733725897-1aa73b87c8e8?auto=format&fit=crop&w=900&q=70',
+      11: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=900&q=70',
+      12: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=900&q=70',
+      13: 'https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=900&q=70',
+      14: 'https://images.unsplash.com/photo-1581056771107-24ca5f033842?auto=format&fit=crop&w=900&q=70',
+      15: 'https://images.unsplash.com/photo-1584634731339-252c581abfc5?auto=format&fit=crop&w=900&q=70'
+    };
+
+    const RS_FALLBACK_SVG = `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#06283D"/><stop offset="60%" stop-color="#0E5A7A"/><stop offset="100%" stop-color="#14919B"/></linearGradient></defs><rect width="640" height="360" fill="url(#g)"/><rect x="190" y="95" width="260" height="190" rx="12" fill="rgba(255,255,255,0.12)" stroke="#5EEAD4" stroke-width="3"/><path d="M320 130v48M296 154h48" stroke="#FCD34D" stroke-width="8" stroke-linecap="round"/><rect x="285" y="220" width="70" height="65" rx="6" fill="rgba(255,255,255,0.18)"/><text x="320" y="325" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="16" font-weight="bold">Fasilitas Kesehatan Makassar (Simulasi)</text></svg>`)}`;
+
+    function getPageEditorialSVG(pageId) {
+      const labels = {
+        1: 'Portal Klinis & Akses Cepat', 2: 'Triage Gejala & Peta Tubuh', 3: 'Protokol Darurat & P3K',
+        4: 'Direktori Faskes Makassar', 5: 'Kamus Penyakit & ICD-10', 6: 'Keamanan Obat & Interaksi',
+        7: 'Panduan Lab & Radiologi', 8: 'Kesehatan Ibu & Kehamilan', 9: 'Tumbuh Kembang & Imunisasi',
+        10: 'Rumah Aman & Geriatri', 11: 'Mental, Tidur & Relaksasi', 12: 'Spesialisasi Organ Lanjutan',
+        13: 'Kalkulator & Tracker Mandiri', 14: 'Doctor Visit Brief 1 Layar', 15: 'Sanitasi, Glosarium & Privasi'
+      };
+      const subtitles = {
+        1: 'Navigasi cepat, pencarian global, dan akses layanan edukasi.',
+        2: 'Pemetaan keluhan tubuh, skala nyeri, dan penilaian urgensi awal.',
+        3: 'Langkah awal pertolongan pertama, timer siklus, dan kontak darurat.',
+        4: 'Referensi fasilitas kesehatan Makassar, jarak simulasi, dan persiapan kunjungan.',
+        5: 'Ringkasan kondisi klinis, klasifikasi ICD-10, dan pembeda bahasa awam/klinis.',
+        6: 'Edukasi nama generik INN, cek duplikasi zat aktif, dan keamanan penyimpanan.',
+        7: 'Acuan rentang edukatif hasil uji lab, persiapan tes, dan radiologi dasar.',
+        8: 'Pendampingan kehamilan per trimester, persalinan, nifas, dan laktasi.',
+        9: 'Jadwal imunisasi dasar, panduan tekstur MPASI, dan pemantauan tumbuh kembang.',
+        10: 'Audit keselamatan rumah, pencegahan jatuh, dan tinjauan polifarmasi.',
+        11: 'Latihan pernapasan 4-7-8, manajemen stres, sleep hygiene, dan gaya hidup.',
+        12: 'Tinjauan organ kulit, mata, THT/gigi, alergi, dan ergonomi kerja.',
+        13: 'Perhitungan antropometri, hidrasi, HPHT, konverter satuan, dan tracker lokal.',
+        14: 'Penyusunan ringkasan kunjungan dokter satu layar yang siap salin atau cetak.',
+        15: 'Kebersihan lingkungan, glosarium istilah medis, privasi zero-PII, dan rujukan.'
+      };
+      const motifs = {
+        1: '<path d="M20 68h58l14-30 18 56 16-38 12 12h72" stroke="#5EEAD4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="176" cy="36" r="18" stroke="#FCD34D" stroke-width="2.5" stroke-dasharray="4 4"/>',
+        2: '<circle cx="88" cy="32" r="11" stroke="#5EEAD4" stroke-width="3"/><rect x="74" y="47" width="28" height="36" rx="8" stroke="#FFFFFF" stroke-width="2.5"/><path d="M128 52h68M128 66h52" stroke="#5EEAD4" stroke-width="3" stroke-linecap="round"/>',
+        3: '<path d="M106 18 148 86H64L106 18Z" stroke="#FB7185" stroke-width="3.5" stroke-linejoin="round"/><path d="M106 42v20M106 72h.01" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>',
+        4: '<path d="M52 84V36l34-18 34 18v48M42 84h88M86 38v20M76 48h20" stroke="#5EEAD4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
+        5: '<rect x="56" y="20" width="52" height="64" rx="8" stroke="#FFFFFF" stroke-width="2.8"/><path d="M68 38h28M68 50h28M68 62h18" stroke="#5EEAD4" stroke-width="2.8" stroke-linecap="round"/><circle cx="144" cy="54" r="22" stroke="#FCD34D" stroke-width="2.8"/>',
+        6: '<rect x="56" y="34" width="66" height="30" rx="15" transform="rotate(-22 89 49)" stroke="#5EEAD4" stroke-width="3.5"/><path d="M84 36l12 26" stroke="#FFFFFF" stroke-width="3"/><circle cx="158" cy="56" r="16" stroke="#FCD34D" stroke-width="2.8"/>',
+        7: '<path d="M72 20h34M80 20v24L60 80a6 6 0 0 0 5 9h48a6 6 0 0 0 5-9L98 44V20" stroke="#5EEAD4" stroke-width="3" stroke-linejoin="round"/><path d="M68 66h42" stroke="#FCD34D" stroke-width="3"/>',
+        8: '<circle cx="96" cy="30" r="10" stroke="#FCD34D" stroke-width="3"/><path d="M96 44c-18 0-28 18-22 38h44c6-20-4-38-22-38Z" stroke="#5EEAD4" stroke-width="3"/>',
+        9: '<circle cx="76" cy="36" r="11" stroke="#5EEAD4" stroke-width="3"/><circle cx="122" cy="48" r="8" stroke="#FCD34D" stroke-width="3"/><path d="M56 78c4-14 36-14 40 0M108 78c3-10 25-10 28 0" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>',
+        10: '<path d="M48 80V44l40-24 40 24v36M40 80h96" stroke="#FFFFFF" stroke-width="2.8" stroke-linejoin="round"/><path d="M88 46v22M77 57h22" stroke="#5EEAD4" stroke-width="3" stroke-linecap="round"/>',
+        11: '<path d="M114 24a28 28 0 1 0 28 42A24 24 0 1 1 114 24Z" stroke="#5EEAD4" stroke-width="3"/><circle cx="72" cy="40" r="4" fill="#FCD34D"/>',
+        12: '<circle cx="106" cy="52" r="28" stroke="#5EEAD4" stroke-width="3"/><path d="M106 38v28M92 52h28" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>',
+        13: '<rect x="52" y="20" width="98" height="66" rx="10" stroke="#FFFFFF" stroke-width="2.8"/><path d="M68 68l18-18 14 10 24-24" stroke="#5EEAD4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>',
+        14: '<rect x="64" y="18" width="76" height="68" rx="10" stroke="#FFFFFF" stroke-width="2.8"/><path d="M80 38h44M80 52h44M80 66h28" stroke="#5EEAD4" stroke-width="3" stroke-linecap="round"/>',
+        15: '<path d="M102 18 136 30v24c0 18-14 28-34 34-20-6-34-16-34-34V30l34-12Z" stroke="#5EEAD4" stroke-width="3"/><path d="m88 52 10 10 18-20" stroke="#FCD34D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>'
+      };
+      const p = PAGES.find(x => x.id === pageId) || PAGES[0];
+      const photo = PAGE_PHOTOS[pageId] || PAGE_PHOTOS[1];
+      const pageCount = KKO_DATA.filter(x => x.page === pageId).length;
+      return `
+        <div class="relative overflow-hidden rounded-[18px] kko-hero-mesh text-white px-5 sm:px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-white/15 shadow-md">
+          <img src="${photo}" alt="Ilustrasi ${labels[pageId] || p.title}" loading="lazy" class="absolute inset-0 w-full h-full object-cover opacity-15 mix-blend-luminosity pointer-events-none" onerror="this.style.display='none'"/>
+          <div class="absolute inset-0 bg-gradient-to-r from-kko-deep/75 via-kko-med/45 to-transparent pointer-events-none"></div>
+          <div class="relative z-10 space-y-1.5 min-w-0 max-w-2xl">
+            <div class="flex flex-wrap items-center gap-2 text-[10px] font-bold tracking-wider uppercase">
+              <span class="kko-pill inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-white/15 backdrop-blur-xs border border-white/20 text-teal-100 tabular-nums">
+                <svg class="w-3.5 h-3.5 text-teal-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${p.icon}</svg>
+                Hal ${pageId}/15
+              </span>
+              <span class="kko-pill px-2.5 py-0.5 bg-white/10 border border-white/15 text-white tabular-nums">${pageCount} entri</span>
+              <span class="kko-pill px-2.5 py-0.5 bg-amber-400/20 border border-amber-300/30 text-amber-200">Edukasi / Simulasi</span>
+            </div>
+            <h2 class="font-heading font-extrabold text-lg sm:text-xl leading-snug tracking-tight">${labels[pageId] || p.title}</h2>
+            <p class="text-xs text-slate-200/90 leading-relaxed">${subtitles[pageId] || p.title}</p>
+          </div>
+          <div class="relative z-10 hidden md:flex flex-col items-end shrink-0">
+            <div class="rounded-2xl bg-white/10 backdrop-blur-xs border border-white/15 px-3 py-2">
+              <svg class="w-36 h-16" viewBox="0 0 212 104" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ilustrasi ${labels[pageId]}">
+                ${motifs[pageId] || motifs[1]}
+              </svg>
+              <div class="text-[10px] text-teal-100/80 text-right font-medium mt-0.5">Visual KKO • ${escapeHtml(p.short)}</div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function renderInstantQAWidget(pageId) {
+      const chips = QA_CHIPS[pageId] || QA_CHIPS[1];
+      const hist = (state.qaHistory || []).slice(0, 5);
+      return `
+        <section class="kko-card border-l-4 border-l-kko-teal space-y-3 bg-gradient-to-br from-white to-teal-50/35">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-heading font-bold text-kko-deep text-sm sm:text-base flex items-center gap-2">
+                <svg class="w-4 h-4 text-kko-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>
+                Tanya Cepat (Instant Q&A) — Halaman ${pageId}
+              </h3>
+              <p class="text-[11px] text-slate-500">Siap menjawab pertanyaan gejala, obat edukasi, alur rujukan, hingga presentasi klien <strong>REZAWEB.ID</strong>.</p>
+            </div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">Edukasi, bukan diagnosis</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            ${chips.map(c => `<button type="button" onclick="runInstantQA(${pageId}, '${escapeHtml(c)}')" class="px-2.5 py-1 rounded-full bg-white hover:bg-teal-50 border border-slate-200 hover:border-kko-teal text-[11px] font-semibold text-kko-deep transition">${escapeHtml(c)}</button>`).join('')}
+          </div>
+          <form onsubmit="event.preventDefault(); runInstantQA(${pageId}, document.getElementById('qaInput_${pageId}').value);" class="flex gap-2">
+            <input id="qaInput_${pageId}" type="text" placeholder="Ketik pertanyaan (mis. nyeri dada, rujukan BPJS, integrasi RME/API klien)..." class="flex-1 bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-kko-teal"/>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-kko-deep hover:bg-kko-teal text-white text-xs font-bold transition shrink-0">Jawab</button>
+          </form>
+          <div id="qaResult_${pageId}" class="hidden"></div>
+          ${hist.length ? `
+            <div class="pt-2 border-t border-slate-200/70 flex flex-wrap items-center gap-1.5 text-[10px]">
+              <span class="font-bold text-slate-500">Riwayat Q&A terakhir:</span>
+              ${hist.map(h => `<button type="button" onclick="runInstantQA(${pageId}, '${escapeHtml(h.q)}')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold">${escapeHtml(h.q)}</button>`).join('')}
+            </div>` : ''}
+        </section>`;
+    }
+
+    function getClientQAOverride(lower) {
+      if (/integrasi|rme|api|klien|rezaweb|batas simulasi/.test(lower)) {
+        return {
+          title: 'Demo Klien REZAWEB.ID — Kesiapan Integrasi RME & API',
+          summary: 'Versi ini adalah zero-build single-file HTML/CSS/JS siap GitHub Pages untuk demo B2B/publik. Untuk produksi, arsitektur KKO dapat dihubungkan ke REST API/FHIR, database terenkripsi, SSO, dan alur RME sesuai UU PDP & Permenkes No. 24/2022.',
+          meds: 'Bukan produk obat — modul demonstrasi arsitektur antarmuka & alur triage digital.',
+          risk: 'Jangan memasukkan data pribadi nyata (NIK/BPJS/foto luka) ke versi demo lokal ini.',
+          when: 'Hubungi tim pengembang REZAWEB.ID untuk penyesuaian integrasi klinik/RS resmi.',
+          source: 'Dokumentasi Demo Portofolio REZAWEB.ID (25 Des 2026)'
+        };
+      }
+      if (/zero-pii|privasi|pdp|hukum/.test(lower)) {
+        return {
+          title: 'Kebijakan Privasi Zero-PII & Dasar Hukum',
+          summary: 'KKO tidak meminta NIK, nomor BPJS asli, alamat rumah detail, atau foto luka/resep. Semua riwayat, pengingat obat, dan Doctor Brief hanya disimpan di localStorage browser perangkat Anda.',
+          meds: 'Tidak berlaku — gunakan tombol "Hapus Semua Data" kapan saja untuk membersihkan localStorage.',
+          risk: 'Hindari mengetik nama lengkap atau data medis rahasia saat mencoba demo di perangkat umum.',
+          when: 'Untuk layanan medis resmi, pastikan faskes menerapkan persetujuan tindakan & RME sesuai UU No. 27/2022.',
+          source: 'UU No. 27/2022 (PDP) & Permenkes No. 24/2022 (RME)'
+        };
+      }
+      return null;
+    }
+
+    function runInstantQA(pageId, query) {
+      const box = document.getElementById('qaResult_' + pageId);
+      const inp = document.getElementById('qaInput_' + pageId);
+      if (!box) return;
+      const q = (query || '').trim();
+      if (inp) inp.value = q;
+      if (!q) { box.classList.add('hidden'); return; }
+      const lower = q.toLowerCase();
+      const isEmergency = RED_FLAG_TERMS.some(term => lower.includes(term));
+
+      // Simpan 5 riwayat terakhir
+      if (!state.qaHistory) state.qaHistory = [];
+      state.qaHistory = [{ q, at: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) }, ...state.qaHistory.filter(x => x.q.toLowerCase() !== lower)].slice(0, 5);
+      saveState();
+
+      const clientAns = getClientQAOverride(lower);
+      const tokens = lower.split(/\s+/).filter(w => w.length > 2);
+      const scoreItem = x => {
+        const hay = (x.id + ' ' + x.title + ' ' + x.summary + ' ' + x.subtab + ' ' + x.redFlags).toLowerCase();
+        let sc = hay.includes(lower) ? 10 : 0;
+        tokens.forEach(tk => { if (hay.includes(tk)) sc += 2; });
+        if (x.page === pageId) sc += 1;
+        return sc;
+      };
+      const ranked = KKO_DATA.map(x => ({ x, sc: scoreItem(x) })).filter(o => o.sc > 1).sort((a, b) => b.sc - a.sc).slice(0, 1).map(o => o.x);
+      const top = ranked[0];
+
+      const copyPayload = clientAns
+        ? `${clientAns.title}\n${clientAns.summary}\nSumber: ${clientAns.source}`
+        : (top ? `${top.id} — ${top.title}\n${top.summary}\nRujukan Edukasi: ${top.sourceTag}` : `Pertanyaan: ${q}`);
+
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <div class="space-y-2.5 pt-2 border-t border-slate-200/80">
+          ${isEmergency ? `
+            <div class="p-3 rounded-xl bg-rose-600 text-white text-xs flex flex-wrap items-center justify-between gap-2">
+              <div><strong>PERINGATAN DARURAT:</strong> Pertanyaan Anda mengandung tanda bahaya (<em>red flag</em>). Segera hubungi layanan darurat atau menuju IGD terdekat.</div>
+              <div class="flex gap-1.5 shrink-0">
+                <button onclick="copyText('112','112 disalin!')" class="px-2.5 py-1 rounded-lg bg-white text-rose-700 font-extrabold">Salin 112</button>
+                <button onclick="copyText('1500-567','1500-567 disalin!')" class="px-2.5 py-1 rounded-lg bg-white/20 text-white font-bold">1500-567</button>
+              </div>
+            </div>` : ''}
+          ${clientAns ? `
+            <div class="p-3.5 rounded-xl bg-white border border-teal-200 space-y-2 text-xs">
+              <div class="flex justify-between gap-2"><strong class="text-kko-deep">${escapeHtml(clientAns.title)}</strong><span class="px-2 py-0.5 rounded bg-teal-50 text-kko-teal font-bold text-[10px]">Info Klien</span></div>
+              <p class="text-slate-700 leading-relaxed"><strong>Ringkasan:</strong> ${escapeHtml(clientAns.summary)}</p>
+              <p class="text-slate-600"><strong>Pantangan / Risiko:</strong> ${escapeHtml(clientAns.risk)}</p>
+              <p class="text-[11px] text-slate-500"><strong>Sumber:</strong> ${escapeHtml(clientAns.source)}</p>
+              <button onclick="copyText('${escapeHtml(copyPayload.replace(/'/g,''))}','Jawaban disalin!')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-kko-deep font-bold text-[11px]">Salin Jawaban</button>
+            </div>` : (top ? `
+            <div class="p-3.5 rounded-xl bg-white border border-slate-200 space-y-2 text-xs">
+              <div class="flex items-center justify-between gap-2">
+                <strong class="text-kko-deep">${escapeHtml(top.title)}</strong>
+                <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-kko-teal">${top.id}</span>
+              </div>
+              <p class="text-slate-700 leading-relaxed"><strong>Ringkasan Langsung:</strong> ${escapeHtml(top.summary)}</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
+                <div class="p-2 rounded-lg bg-teal-50/70 border border-teal-100 text-slate-700">
+                  <strong>${escapeHtml(top.drugGuidance.drugClass)}</strong> <span class="px-1.5 py-0.2 rounded ${/Wajib/.test(top.drugGuidance.accessType)?'bg-rose-100 text-rose-700':'bg-emerald-100 text-emerald-700'} text-[9px] font-bold">${escapeHtml(top.drugGuidance.accessType)}</span><br/>
+                  <span><strong>Contoh INN:</strong> ${escapeHtml(top.drugGuidance.examplesINN)}</span>
+                </div>
+                <div class="p-2 rounded-lg bg-amber-50/70 border border-amber-100 text-slate-700">
+                  <strong>Pantangan / Risiko:</strong> ${escapeHtml(top.drugGuidance.avoidNote)}
+                </div>
+              </div>
+              <p class="text-[11px] text-rose-700 font-semibold"><strong>Kapan ke IGD / Dokter:</strong> ${escapeHtml(top.redFlags)}</p>
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100">
+                <span class="text-[10px] text-slate-500">Sumber: ${escapeHtml(top.sourceTag)}</span>
+                <div class="flex gap-1.5">
+                  <button onclick="openDetailDrawer('${top.id}')" class="px-2.5 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 text-kko-med text-[11px] font-bold">Buka Entri</button>
+                  <button onclick="pinToBrief('${top.id}')" class="px-2.5 py-1 rounded-lg bg-kko-deep hover:bg-kko-teal text-white text-[11px] font-bold">Kirim ke Brief</button>
+                  <button onclick="copyText('${escapeHtml(copyPayload.replace(/'/g,''))}','Jawaban disalin!')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-kko-deep text-[11px] font-bold">Salin</button>
+                </div>
+              </div>
+            </div>` : `<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600">Belum ditemukan entri persis untuk "<strong>${escapeHtml(q)}</strong>". Coba kata kunci singkat (mis. <em>demam</em>, <em>obat</em>, <em>rujukan</em>, <em>API klien</em>) atau tekan <strong>Ctrl+K</strong>.</div>`)}
+        </div>`;
+    }
+
+    function openDetailDrawer(id) {
+      const item = KKO_DATA.find(x => x.id === id);
+      if (!item) return;
+      const dg = item.drugGuidance || {};
+      document.getElementById('drawerCode').textContent = item.id;
+      document.getElementById('drawerTitle').textContent = item.title;
+      document.getElementById('drawerSource').textContent = `Sumber/Label: ${item.sourceTag}`;
+      document.getElementById('drawerPinBtn').onclick = () => pinToBrief(item.id);
+      const isUrgent = /112|IGD|Darurat|Segera|Syok/i.test(item.redFlags || '');
+      document.getElementById('drawerBody').innerHTML = `
+        <div class="flex flex-wrap gap-2 text-[11px] font-bold">
+          <span class="px-2.5 py-1 rounded-full bg-teal-50 text-kko-med border border-teal-200">Halaman ${item.page} • ${escapeHtml(item.subtab)}</span>
+          <span class="px-2.5 py-1 rounded-full ${isUrgent ? 'bg-rose-100 text-rose-800 border border-rose-200' : 'bg-amber-50 text-amber-800 border border-amber-200'}">${isUrgent ? 'Waspada Red Flag' : 'Edukasi / Simulasi'}</span>
+        </div>
+        <div class="space-y-1">
+          <h4 class="font-heading font-bold text-kko-deep text-xs uppercase tracking-wide">Ringkasan Awam</h4>
+          <p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(item.summary)}</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-teal-50/70 border border-teal-200 space-y-1.5 text-xs">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="font-heading font-bold text-kko-deep">Rujukan Terapi / Obat Spesifik</h4>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${/Wajib/.test(dg.accessType||'') ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-800'}">${escapeHtml(dg.accessType || 'Edukasi')}</span>
+          </div>
+          <p><strong>Golongan:</strong> ${escapeHtml(dg.drugClass || '—')}</p>
+          <p><strong>Contoh Generik (INN):</strong> ${escapeHtml(dg.examplesINN || '—')}</p>
+          <p><strong>Mengapa Cocok:</strong> ${escapeHtml(dg.fitNote || '—')}</p>
+          <p class="text-amber-900"><strong>Pantangan / Risiko:</strong> ${escapeHtml(dg.avoidNote || '—')}</p>
+          <p><strong>Pendukung Non-Obat:</strong> ${escapeHtml(dg.nonDrug || '—')}</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+          <h4 class="font-heading font-bold text-kko-deep text-xs">Langkah Awal Aman</h4>
+          <p class="text-xs text-slate-700 leading-relaxed">${escapeHtml(item.actionStep || 'Amati gejala dan catat durasi.')}</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-kko-redBg/70 border border-rose-200 space-y-1">
+          <h4 class="font-heading font-bold text-rose-800 text-xs">Tanda Bahaya (Red Flags) & Kapan ke Dokter/IGD</h4>
+          <p class="text-xs text-rose-900 leading-relaxed">${escapeHtml(item.redFlags || 'Segera periksakan ke dokter bila keluhan memburuk.')}</p>
+        </div>`;
+      const d = document.getElementById('detailDrawer');
+      d.classList.remove('hidden'); d.classList.add('flex');
+    }
+    function closeDetailDrawer() {
+      const d = document.getElementById('detailDrawer');
+      d.classList.add('hidden'); d.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // 8. KATALOG DATA PER HALAMAN (INLINE SEARCH, SUB-TAB, LOAD MORE, LEGEND)
+    // =========================================================================
+    function renderPageDataExplorer(pageId) {
+      const items = KKO_DATA.filter(x => x.page === pageId);
+      const subtabs = ['Semua', ...new Set(items.map(x => x.subtab))];
+      const q = (state.inlineQ || '').trim().toLowerCase();
+      const filtered = items.filter(x => {
+        const okTab = state.subtab === 'Semua' || x.subtab === state.subtab;
+        const okQ = !q || (x.id + ' ' + x.title + ' ' + x.summary + ' ' + x.subtab).toLowerCase().includes(q);
+        return okTab && okQ;
+      });
+      const shown = filtered.slice(0, state.limit);
+      const remaining = filtered.length - shown.length;
+
+      return `
+        <section class="space-y-4 pt-3 border-t border-slate-200/80">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <h3 class="font-heading font-bold text-kko-deep text-base">Katalog Edukasi Unik — Halaman ${pageId}</h3>
+              <p class="text-xs text-slate-500">Menampilkan <strong class="tabular-nums text-kko-deep">${shown.length}</strong> dari <strong class="tabular-nums text-kko-deep">${filtered.length}</strong> entri unik terverifikasi.</p>
+            </div>
+            <div class="flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-3 py-1.5 w-full md:w-64">
+              <svg class="w-4 h-4 text-slate-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="text" value="${escapeHtml(state.inlineQ)}" oninput="state.inlineQ=this.value; state.limit=12; renderPage(${pageId});" placeholder="Filter di halaman ini..." class="w-full text-xs focus:outline-none text-kko-deep"/>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold bg-slate-50/90 border border-slate-200/80 rounded-xl px-3.5 py-2">
+            <span class="text-slate-500">Legend:</span>
+            <span class="kko-pill px-2.5 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200">OTC / Edukasi</span>
+            <span class="kko-pill px-2.5 py-0.5 bg-rose-50 text-rose-700 border border-rose-200">Resep Dokter</span>
+            <span class="kko-pill px-2.5 py-0.5 bg-slate-100 text-slate-700 border border-slate-200">Non-obat</span>
+            <span class="text-slate-500 ml-auto hidden sm:inline">Klik <strong>Detail</strong> untuk langkah awal, pantangan & sumber.</span>
+          </div>
+
+          <div class="flex gap-1.5 overflow-x-auto pb-1 kko-subtab-sticky">
+            ${subtabs.map(st => `
+              <button onclick="state.subtab='${escapeHtml(st)}'; state.limit=12; renderPage(${pageId});" class="kko-pill px-3.5 py-1.5 text-[11px] font-bold border whitespace-nowrap ${state.subtab === st ? 'bg-kko-deep text-white border-kko-deep shadow-xs' : 'bg-white text-slate-600 border-slate-200 hover:border-kko-teal'}">${escapeHtml(st)}</button>`).join('')}
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${shown.map(item => {
+              const dg = item.drugGuidance || {};
+              const access = dg.accessType || 'Non-obat';
+              const accessCls = access === 'Resep Dokter'
+                ? 'bg-rose-50 text-rose-700 border-rose-200'
+                : (access === 'OTC' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-slate-100 text-slate-700 border-slate-200');
+              return `
+              <article class="kko-card kko-card-hover flex flex-col justify-between gap-3">
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono text-[10px] font-bold text-kko-teal tabular-nums">${item.id}</span>
+                    <span class="kko-pill text-[10px] font-bold px-2.5 py-0.5 bg-teal-50 text-kko-med border border-teal-100 truncate">${escapeHtml(item.subtab)}</span>
+                  </div>
+                  <h4 class="font-heading font-bold text-kko-deep text-sm leading-snug">${escapeHtml(item.title)}</h4>
+                  <p class="text-xs text-slate-600 leading-relaxed line-clamp-2">${escapeHtml(item.summary)}</p>
+                  <div class="flex items-center justify-between gap-2 text-[11px] text-slate-500 pt-0.5">
+                    <span class="truncate"><strong>Terapi:</strong> ${escapeHtml(dg.examplesINN || 'Non-obat')}</span>
+                    <span class="kko-pill text-[10px] font-bold px-2 py-0.5 border shrink-0 ${accessCls}">${escapeHtml(access)}</span>
+                  </div>
+                </div>
+                <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2">
+                  <button onclick="openDetailDrawer('${item.id}')" class="kko-pill px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-kko-deep text-[11px] font-bold shrink-0">Detail</button>
+                  <button onclick="pinToBrief('${item.id}')" class="kko-pill px-3 py-1.5 bg-kko-deep hover:bg-kko-teal text-white text-[11px] font-bold shrink-0">Brief</button>
+                </div>
+              </article>`;
+            }).join('') || `<div class="col-span-full text-center py-8 text-xs text-slate-500">Tidak ada entri cocok dengan filter saat ini.</div>`}
+          </div>
+
+          ${remaining > 0 ? `
+            <div class="text-center pt-1">
+              <button onclick="state.limit += 12; renderPage(${pageId});" class="kko-pill px-5 py-2.5 bg-white hover:bg-slate-50 border border-slate-300 text-kko-deep text-xs font-bold shadow-xs tabular-nums">
+                Muat Batch Berikutnya (${remaining} tersisa)
+              </button>
+            </div>` : ''}
+        </section>`;
+    }
+
+    // =========================================================================
+    // 9. DISPATCHER 15 HALAMAN (BANNER SVG + WIDGET + Q&A INSTAN + KATALOG)
+    // =========================================================================
+    function renderPage(id) {
+      const c = document.getElementById('pageContainer');
+      const map = {
+        1: widgetHome, 2: widgetTriage, 3: widgetP3K, 4: widgetFaskes, 5: widgetICD,
+        6: widgetDrugs, 7: widgetLab, 8: widgetMom, 9: widgetKids, 10: widgetElderly,
+        11: widgetMental, 12: widgetSpecialties, 13: widgetCalculators, 14: widgetDoctorBrief, 15: widgetGovernance
+      };
+      const banner = id === 1 ? '' : getPageEditorialSVG(id);
+      c.innerHTML = `<div class="page-enter space-y-6">${banner}${(map[id] || widgetHome)()}${renderInstantQAWidget(id)}${renderPageDataExplorer(id)}</div>`;
+      runCountUps();
+      if (id === 13) { calcBody(); renderReminders(); renderBP(); }
+    }
+
+    // HALAMAN 1: BERANDA
+    function widgetHome() {
+      return `
+        <section class="relative rounded-[20px] overflow-hidden shadow-xl kko-hero-mesh text-white p-6 sm:p-9 border border-white/15">
+          <img src="${PAGE_PHOTOS[1]}" alt="Suasana Klinik Kesehatan Online KKO" loading="lazy" class="absolute inset-0 w-full h-full object-cover opacity-15 mix-blend-luminosity pointer-events-none" onerror="this.style.display='none'"/>
+          <div class="absolute inset-0 bg-gradient-to-r from-kko-deep/82 via-kko-med/48 to-transparent pointer-events-none"></div>
+          <div class="relative z-10 max-w-3xl space-y-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="kko-pill inline-flex items-center gap-2 px-3.5 py-1 bg-white/15 backdrop-blur-md border border-white/25 text-xs font-semibold shadow-2xs">
+                <span class="w-2 h-2 rounded-full bg-emerald-300 pulse-dot"></span>
+                Demo B2B/Publik • REZAWEB.ID • Zero-PII
+              </span>
+              <span class="kko-pill px-3.5 py-1 bg-amber-400/20 backdrop-blur-md border border-amber-300/35 text-amber-200 text-xs font-semibold tabular-nums shadow-2xs">
+                ${KKO_DATA.length} Entri Terverifikasi
+              </span>
+            </div>
+            <h2 class="font-heading font-extrabold text-2xl sm:text-4xl leading-tight tracking-tight">
+              Klinik Kesehatan Online <span class="text-teal-200">KKO</span>
+            </h2>
+            <p class="text-slate-100/95 text-sm sm:text-base leading-relaxed">
+              Portal edukasi klinis terpadu dengan <strong><span class="tabular-nums">15</span> halaman interaktif</strong> &amp; <strong><span class="tabular-nums">${KKO_DATA.length}</span> entri unik terverifikasi</strong> (tanpa duplikasi), peta tubuh SVG, komparator faskes Makassar, simulator napas 4-7-8, dan <em>Doctor Visit Brief</em> siap cetak.
+            </p>
+            <div class="flex flex-wrap gap-2.5 pt-1.5">
+              <button onclick="navigateTo(2)" class="kko-pill px-5 py-2.5 bg-white text-kko-deep hover:bg-teal-50 font-bold text-sm shadow-md">Mulai Cek Gejala →</button>
+              <button onclick="openSearchModal()" class="kko-pill px-4 py-2.5 bg-white/15 backdrop-blur-md hover:bg-white/25 text-white font-semibold text-sm border border-white/25 tabular-nums">Cari ${KKO_DATA.length} Entri (Ctrl+K)</button>
+              <button onclick="navigateTo(3)" class="kko-pill px-4 py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-sm">Darurat & P3K</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+          <div class="kko-card kko-card-hover border-t-[3px] border-t-kko-teal">
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
+              <span>Total Entri KKO_DATA</span>
+              <span class="w-6 h-6 rounded-lg bg-teal-50 text-kko-teal flex items-center justify-center font-mono text-[10px] font-bold">#</span>
+            </div>
+            <div class="font-heading font-extrabold text-2xl sm:text-3xl text-kko-deep tabular-nums mt-1.5" data-countup="${KKO_DATA.length}">0</div>
+            <div class="text-[11px] text-kko-teal font-semibold mt-1">KKO-001 s.d. KKO-${String(KKO_DATA.length).padStart(3,'0')} • 0% Duplikat</div>
+          </div>
+          <div class="kko-card kko-card-hover border-t-[3px] border-t-kko-med">
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
+              <span>Modul Halaman</span>
+              <span class="w-6 h-6 rounded-lg bg-sky-50 text-kko-med flex items-center justify-center font-mono text-[10px] font-bold">15</span>
+            </div>
+            <div class="font-heading font-extrabold text-2xl sm:text-3xl text-kko-deep tabular-nums mt-1.5" data-countup="${PAGES.length}">0</div>
+            <div class="text-[11px] text-slate-500 mt-1">Interaktif & Terindeks</div>
+          </div>
+          <div class="kko-card kko-card-hover border-t-[3px] border-t-amber-500">
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
+              <span>Item Doctor Brief</span>
+              <span class="w-6 h-6 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center font-mono text-[10px] font-bold">DB</span>
+            </div>
+            <div class="font-heading font-extrabold text-2xl sm:text-3xl text-kko-deep tabular-nums mt-1.5" data-countup="${state.pinnedBrief.length}">0</div>
+            <div class="text-[11px] text-slate-500 mt-1">Tersimpan lokal (zero-PII)</div>
+          </div>
+          <div class="kko-card kko-card-hover border-t-[3px] border-t-rose-500">
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
+              <span>Darurat Nasional</span>
+              <span class="w-2 h-2 rounded-full bg-rose-500 pulse-dot"></span>
+            </div>
+            <div class="font-heading font-extrabold text-2xl sm:text-3xl text-rose-600 tabular-nums mt-1.5">112</div>
+            <div class="text-[11px] text-slate-500 mt-1 tabular-nums">Halo Kemenkes 1500-567</div>
+          </div>
+        </section>`;
+    }
+
+    // HALAMAN 2: CEK GEJALA / TRIAGE
+    function widgetTriage() {
+      const t = state.triage;
+      const parts = ['Kepala', 'Dada', 'Perut', 'Punggung', 'Lengan', 'Tungkai'];
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-5 kko-card space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-heading font-bold text-kko-deep text-base">Peta Tubuh Interaktif</h3>
+              <div class="flex bg-slate-100 p-0.5 rounded-lg text-[11px] font-bold">
+                <button onclick="state.triage.view='front'; saveState(); renderPage(2);" class="px-2.5 py-1 rounded-md ${t.view==='front'?'bg-white text-kko-deep shadow-sm':'text-slate-500'}">Depan</button>
+                <button onclick="state.triage.view='back'; saveState(); renderPage(2);" class="px-2.5 py-1 rounded-md ${t.view==='back'?'bg-white text-kko-deep shadow-sm':'text-slate-500'}">Belakang</button>
+              </div>
+            </div>
+            <div class="flex justify-center py-2">
+              <svg viewBox="0 0 180 280" class="w-44 h-64">
+                <circle cx="90" cy="36" r="22" class="body-part ${t.bodyPart==='Kepala'?'active':''}" fill="#E2E8F0" stroke="#94A3B8" stroke-width="2" onclick="state.triage.bodyPart='Kepala'; saveState(); renderPage(2);"/>
+                <rect x="60" y="64" width="60" height="58" rx="12" class="body-part ${t.bodyPart==='Dada'?'active':''}" fill="#E2E8F0" stroke="#94A3B8" stroke-width="2" onclick="state.triage.bodyPart='${t.view==='back'?'Punggung':'Dada'}'; saveState(); renderPage(2);"/>
+                <rect x="62" y="126" width="56" height="48" rx="10" class="body-part ${t.bodyPart==='Perut'?'active':''}" fill="#E2E8F0" stroke="#94A3B8" stroke-width="2" onclick="state.triage.bodyPart='Perut'; saveState(); renderPage(2);"/>
+                <rect x="30" y="68" width="24" height="92" rx="10" class="body-part ${t.bodyPart==='Lengan'?'active':''}" fill="#E2E8F0" stroke="#94A3B8" stroke-width="2" onclick="state.triage.bodyPart='Lengan'; saveState(); renderPage(2);"/>
+                <rect x="126" y="68" width="24" height="92" rx="10" class="body-part ${t.bodyPart==='Lengan'?'active':''}" fill="#E2E8F0" stroke="#94A3B8" stroke-width="2" onclick="state.triage.bodyPart='Lengan'; saveState(); renderPage(2);"/>
+                <rect x="62" y="178" width="25" height="86" rx="10" class="body-part ${t.bodyPart==='Tungkai'?'active':''}" fill="#E2E8F0" stroke="#94A3B8" stroke-width="2" onclick="state.triage.bodyPart='Tungkai'; saveState(); renderPage(2);"/>
+                <rect x="93" y="178" width="25" height="86" rx="10" class="body-part ${t.bodyPart==='Tungkai'?'active':''}" fill="#E2E8F0" stroke="#94A3B8" stroke-width="2" onclick="state.triage.bodyPart='Tungkai'; saveState(); renderPage(2);"/>
+              </svg>
+            </div>
+            <div class="flex flex-wrap justify-center gap-1.5">
+              ${parts.map(pt => `<button onclick="state.triage.bodyPart='${pt}'; saveState(); renderPage(2);" class="px-2.5 py-1 rounded-full text-[11px] font-bold border ${t.bodyPart===pt?'bg-kko-teal text-white border-kko-teal':'bg-slate-50 text-slate-600 border-slate-200'}">${pt}</button>`).join('')}
+            </div>
+          </div>
+          <div class="lg:col-span-7 kko-card space-y-4">
+            <h3 class="font-heading font-bold text-kko-deep text-base">Evaluasi Cepat Gejala &amp; Urgensi</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div><label class="font-bold text-slate-600">Keluhan Utama (${escapeHtml(t.bodyPart)})</label><input value="${escapeHtml(t.mainSymptom)}" oninput="state.triage.mainSymptom=this.value;" class="w-full border rounded-xl px-3 py-2 mt-1"/></div>
+              <div><label class="font-bold text-slate-600">Durasi</label><select onchange="state.triage.duration=this.value; saveState();" class="w-full border rounded-xl px-3 py-2 mt-1"><option ${t.duration==='< 24 jam'?'selected':''}>&lt; 24 jam</option><option ${t.duration==='1–3 hari'?'selected':''}>1–3 hari</option><option ${t.duration==='> 1 minggu'?'selected':''}>&gt; 1 minggu</option></select></div>
+            </div>
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs font-bold"><span class="text-slate-600">Skala Nyeri (0–10)</span><span class="text-kko-teal tabular-nums">${t.pain}/10</span></div>
+              <input type="range" min="0" max="10" value="${t.pain}" oninput="state.triage.pain=Number(this.value); evalTriage();" class="w-full accent-kko-teal"/>
+            </div>
+            <div id="triageResultBox" class="p-3.5 rounded-xl border text-xs ${t.redFlag?'bg-rose-50 border-rose-300 text-rose-900':'bg-teal-50 border-teal-200 text-kko-deep'}">
+              <strong>Rekomendasi Urgensi: ${escapeHtml(t.urgency)}</strong> — ${t.redFlag?'Segera menuju IGD atau hubungi 112.':'Pantau gejala, cukupi cairan, dan pertimbangkan konsultasi poli bila tidak membaik.'}
+            </div>
+            <button onclick="saveTriage()" class="px-4 py-2.5 rounded-xl bg-kko-deep hover:bg-kko-teal text-white text-xs font-bold transition">Simpan Kronologi ke Doctor Brief</button>
+          </div>
+        </div>`;
+    }
+    function evalTriage() {
+      const t = state.triage;
+      const isUrg = t.pain >= 8 || /nyeri dada|sesak|stroke|kejang|perdarahan/i.test(t.mainSymptom || '');
+      t.redFlag = isUrg;
+      t.urgency = isUrg ? 'IGD / Darurat 112' : (t.pain >= 5 ? 'Poli / Dokter Umum' : 'Mandiri');
+      saveState();
+      renderPage(2);
+    }
+    function saveTriage() {
+      evalTriage();
+      const t = state.triage;
+      state.history.unshift({ date: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }), profile: state.profile, summary: `${t.bodyPart}: ${t.mainSymptom} (${t.pain}/10) → ${t.urgency}` });
+      saveState();
+      showToast('Kronologi triage disimpan ke Doctor Brief!', 'success');
+    }
+
+    // HALAMAN 3: DARURAT & P3K
+    function widgetP3K() {
+      const tabs = {
+        Jantung: 'Hentikan aktivitas, dudukkan tenang, longgarkan pakaian, dan segera hubungi 112 bila nyeri dada ditekan/menjalar.',
+        Stroke: 'Gunakan prinsip FAST / SeGeRa Ke RS: Senyum mencong, Gerak satu sisi lemah, Bicara pelo → segera ke IGD.',
+        Tersedak: 'Lakukan manuver Heimlich (entakan perut ke atas) pada dewasa/anak sadar; hubungi 112 bila pingsan.',
+        'Luka Bakar': 'Aliri air suhu ruang mengalir 10–20 menit. Jangan oleskan pasta gigi, mentega, kopi, atau es batu.',
+        Kejang: 'Miringkan tubuh, jauhkan benda berbahaya, catat durasi. Dilarang memasukkan benda atau obat minum ke mulut.'
+      };
+      const cur = state.p3kTab || 'Jantung';
+      return `
+        <div class="kko-card space-y-4 border-l-4 border-l-rose-500">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-heading font-bold text-kko-deep text-base">Panduan Cepat &amp; Timer Siklus P3K (2 Menit)</h3>
+            <div class="flex items-center gap-2">
+              <span id="p3kTimerDisplay" class="font-mono font-extrabold text-lg text-rose-600 tabular-nums">${String(Math.floor(p3kSecLeft/60)).padStart(2,'0')}:${String(p3kSecLeft%60).padStart(2,'0')}</span>
+              <button onclick="startP3KTimer()" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">Mulai</button>
+              <button onclick="resetP3KTimer()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-kko-deep text-xs font-bold">Reset</button>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            ${Object.keys(tabs).map(k => `<button onclick="state.p3kTab='${k}'; saveState(); renderPage(3);" class="px-3 py-1.5 rounded-full text-xs font-bold border ${cur===k?'bg-rose-600 text-white border-rose-600':'bg-white text-slate-600 border-slate-200'}">${k}</button>`).join('')}
+          </div>
+          <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-900 leading-relaxed">${tabs[cur]}</div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="copyText('112','Nomor darurat 112 disalin!')" class="kko-pill px-3.5 py-1.5 bg-kko-deep text-white text-xs font-bold tabular-nums">Salin 112</button>
+            <button onclick="copyText('1500-567','Halo Kemenkes 1500-567 disalin!')" class="kko-pill px-3.5 py-1.5 bg-slate-100 text-kko-deep text-xs font-bold tabular-nums">Salin 1500-567</button>
+          </div>
+        </div>`;
+    }
+
+    function toggleArr(arr, val) {
+      const i = arr.indexOf(val);
+      if (i >= 0) arr.splice(i, 1); else arr.push(val);
+      saveState();
+    }
+
+    // HALAMAN 4: KOMPARATOR RS + KARTU SHARELOC, PENCARIAN PATOKAN & CHECKLIST PERSIAPAN
+    const COMP_RS = [
+      { id: 'f1', name: 'RSUP Makassar (CPI)', tipe: 'RSUP Vertikal', kec: 'Mariso', lat: -5.1462, lng: 119.4036, jarak: '± 3.2 km', coord: '-5.1462, 119.4036', addr: 'Kawasan Center Point of Indonesia (CPI), Makassar', jam: 'IGD 24 Jam • Poli 08.00–16.00', igd: '24 Jam', icu: 'ICU/NICU/PICU', rad: 'CT/MRI/Lab 24j', profil: 'Rujukan tersier jantung, otak & terpadu kawasan CPI (simulasi portofolio).', img: 'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=640&q=70' },
+      { id: 'f2', name: 'RSUP Dr. Wahidin Sudirohusodo', tipe: 'RSUP Tipe A', kec: 'Tamalanrea', lat: -5.1342, lng: 119.4932, jarak: '± 9.8 km', coord: '-5.1342, 119.4932', addr: 'Jl. Perintis Kemerdekaan Km. 11, Tamalanrea, Makassar', jam: 'IGD 24 Jam • Poli 07.30–16.00', igd: '24 Jam', icu: 'ICU + HD + PICU', rad: 'CT/MRI/Bank Darah', profil: 'Pusat rujukan utama Sulawesi Selatan dengan subspesialis lengkap.', img: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=640&q=70' },
+      { id: 'f3', name: 'RSUD Kota Makassar', tipe: 'RSUD Tipe B', kec: 'Biringkanaya', lat: -5.1079, lng: 119.5125, jarak: '± 11.4 km', coord: '-5.1079, 119.5125', addr: 'Jl. Perintis Kemerdekaan Km. 14, Daya, Makassar', jam: 'IGD 24 Jam • Poli 08.00–14.00', igd: '24 Jam', icu: 'ICU / Rawat Inap', rad: 'X-Ray/USG/Lab', profil: 'Pelayanan umum & rujukan daerah kawasan timur Makassar.', img: 'https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=640&q=70' },
+      { id: 'f4', name: 'RS Stella Maris', tipe: 'RS Swasta', kec: 'Ujung Pandang', lat: -5.1449, lng: 119.4094, jarak: '± 2.1 km', coord: '-5.1449, 119.4094', addr: 'Jl. Somba Opu No. 273, Losari, Makassar', jam: 'IGD 24 Jam • Poli 08.00–20.00', igd: '24 Jam', icu: 'ICU / NICU', rad: 'CT/Bank Darah', profil: 'Layanan gawat darurat, ibu & anak, serta spesialis jantung/penyakit dalam.', img: 'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=640&q=70' },
+      { id: 'f5', name: 'RS Hermina Panakkukang', tipe: 'RS Swasta', kec: 'Panakkukang', lat: -5.1568, lng: 119.4465, jarak: '± 5.4 km', coord: '-5.1568, 119.4465', addr: 'Jl. Toddopuli Raya Timur No. 7, Panakkukang, Makassar', jam: 'IGD 24 Jam • Poli 08.00–21.00', igd: '24 Jam', icu: 'NICU/PICU', rad: 'USG/Lab 24j', profil: 'Fokus layanan kebidanan, anak, penyakit dalam & bedah di pusat kota.', img: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=640&q=70' }
+    ];
+
+    const LANDMARK_COORDS = [
+      { key: 'cpi', label: 'CPI / Tanjung Bunga', lat: -5.1490, lng: 119.4010 },
+      { key: 'tamalanrea', label: 'Tamalanrea / Perintis', lat: -5.1335, lng: 119.4880 },
+      { key: 'panakkukang', label: 'Panakkukang / Pettarani', lat: -5.1530, lng: 119.4390 },
+      { key: 'rappocini', label: 'Rappocini / Hertasning', lat: -5.1710, lng: 119.4350 },
+      { key: 'mariso', label: 'Mariso / Kakatua', lat: -5.1590, lng: 119.4080 },
+      { key: 'biringkanaya', label: 'Biringkanaya', lat: -5.1060, lng: 119.5150 }
+    ];
+
+    const VISIT_PREP_LIST = {
+      'IGD Darurat': [
+        { grp: 'Administrasi', text: 'Identitas / kartu peserta (simulasi — tanpa perlu rujukan FKTP untuk darurat)' },
+        { grp: 'Medis', text: 'Ringkasan Doctor Brief KKO, daftar obat aktif & riwayat alergi obat/makanan' },
+        { grp: 'Pribadi', text: 'Pendamping keluarga (sangat disarankan), charger HP & catatan kontak darurat' }
+      ],
+      'Rawat Jalan/Poli': [
+        { grp: 'Administrasi', text: 'Identitas / kartu peserta (simulasi), surat rujukan FKTP & bukti antrean/jadwal' },
+        { grp: 'Medis', text: 'Doctor Brief KKO, hasil lab/radiologi terakhir & daftar obat rutin harian' },
+        { grp: 'Pribadi', text: 'Pakaian nyaman, air minum & daftar 3 pertanyaan prioritas ke dokter' }
+      ],
+      'Persalinan/Obgyn': [
+        { grp: 'Administrasi', text: 'Buku KIA, identitas/kartu peserta (simulasi) & berkas rujukan bila diperlukan' },
+        { grp: 'Medis', text: 'Riwayat USG/ANC terakhir, golongan darah, obat/vitamin hamil & alergi' },
+        { grp: 'Pribadi', text: 'Tas RS lengkap (pakaian ibu & bayi, perlengkapan nifas) + pendamping keluarga' }
+      ],
+      'Cek Lab/MCU': [
+        { grp: 'Administrasi', text: 'Identitas/kartu peserta (simulasi) & formulir pengantar pemeriksaan lab' },
+        { grp: 'Medis', text: 'Hasil lab pembanding sebelumnya & catatan obat yang diminum sebelum tes' },
+        { grp: 'Pribadi', text: 'Persiapan puasa 8–12 jam (bila diminta), minum air putih & pakaian lengan mudah digulung' }
+      ]
+    };
+
+    function calcDistKm(lat1, lon1, lat2, lon2) {
+      const R = 6371, dLat = (lat2 - lat1) * Math.PI / 180, dLon = (lon2 - lon1) * Math.PI / 180;
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function setFaskesLandmark(q) {
+      state.faskesQuery = q || '';
+      const lower = state.faskesQuery.toLowerCase();
+      const lm = LANDMARK_COORDS.find(l => lower.includes(l.key) || lower.includes(l.label.toLowerCase().split(' / ')[0]));
+      state.faskesCoords = lm ? { lat: lm.lat, lng: lm.lng, label: lm.label } : null;
+      state.faskesStatus = lm ? `Diurutkan dari patokan: ${lm.label}` : '';
+      saveState();
+      renderPage(4);
+    }
+
+    function useBrowserLocation() {
+      if (!navigator.geolocation) {
+        state.faskesStatus = 'Lokasi browser tidak didukung — silakan pilih patokan kecamatan Makassar secara manual.';
+        saveState();
+        renderPage(4);
+        return;
+      }
+      state.faskesStatus = 'Mendeteksi lokasi browser...';
+      saveState();
+      renderPage(4);
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          state.faskesCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude, label: 'Lokasi Browser Anda' };
+          state.faskesQuery = 'Lokasi Browser';
+          state.faskesStatus = 'Diurutkan dari koordinat browser (lokal, zero-PII).';
+          saveState();
+          renderPage(4);
+        },
+        () => {
+          state.faskesStatus = 'Izin lokasi ditolak — pilih patokan kecamatan Makassar manual di bawah.';
+          saveState();
+          renderPage(4);
+        },
+        { timeout: 6000 }
+      );
+    }
+
+    function togglePrepCheck(key) {
+      if (!state.prepChecks) state.prepChecks = {};
+      state.prepChecks[key] = !state.prepChecks[key];
+      saveState();
+      renderPage(4);
+    }
+
+    function widgetFaskes() {
+      const sel = state.compareIds.map(id => COMP_RS.find(r => r.id === id)).filter(Boolean);
+      const q = (state.faskesQuery || '').trim().toLowerCase();
+      const refCoords = state.faskesCoords;
+
+      const rsList = COMP_RS.map(r => {
+        const km = refCoords ? calcDistKm(refCoords.lat, refCoords.lng, r.lat, r.lng) : parseFloat((r.jarak || '5').replace(/[^\d.]/g, '')) || 5;
+        const estMin = Math.max(5, Math.round(km * 3.2));
+        return { ...r, kmNum: km, estLabel: `± ${km.toFixed(1)} km • ± ${estMin} mnt (simulasi)` };
+      }).sort((a, b) => {
+        if (q && !refCoords) {
+          const am = (a.name + ' ' + a.kec + ' ' + a.addr).toLowerCase().includes(q) ? -1 : 0;
+          const bm = (b.name + ' ' + b.kec + ' ' + b.addr).toLowerCase().includes(q) ? -1 : 0;
+          if (am !== bm) return am - bm;
+        }
+        return a.kmNum - b.kmNum;
+      });
+
+      const visitTypes = Object.keys(VISIT_PREP_LIST);
+      const activePrep = VISIT_PREP_LIST[state.visitType] || VISIT_PREP_LIST['IGD Darurat'];
+      const topRS = rsList[0];
+
+      return `
+        <div class="space-y-6">
+          <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+            <strong>Data Referensi / Simulasi Portofolio (Zero-PII):</strong> Alamat, jarak estimasi, dan koordinat area Makassar bersifat simulasi. <em>Jangan mengetik alamat rumah presisi, NIK, atau nomor BPJS asli.</em> Verifikasi jadwal &amp; IGD langsung ke faskes.
+          </div>
+
+          <!-- PENCARIAN ALAMAT / PATOKAN TERDEKAT -->
+          <div class="kko-card space-y-3.5 border-l-4 border-l-kko-teal">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="font-heading font-bold text-kko-deep text-sm sm:text-base">Cari RS / Faskes Terdekat (Patokan Area Makassar)</h3>
+                <p class="text-[11px] text-slate-500">${refCoords ? `Urutan aktif dari: <strong>${escapeHtml(refCoords.label)}</strong>` : 'Pilih patokan kecamatan atau gunakan lokasi browser untuk mengurutkan jarak estimasi.'}</p>
+              </div>
+              <button type="button" onclick="useBrowserLocation()" class="px-3 py-1.5 rounded-xl bg-kko-teal hover:bg-kko-med text-white text-xs font-bold transition shrink-0">Gunakan Lokasi Browser</button>
+            </div>
+            ${state.faskesStatus ? `<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-[11px] font-semibold text-slate-700">ℹ️ ${escapeHtml(state.faskesStatus)}</div>` : ''}
+            <div class="flex gap-2">
+              <input type="text" value="${escapeHtml(state.faskesQuery || '')}" oninput="state.faskesQuery=this.value;" onkeydown="if(event.key==='Enter'){setFaskesLandmark(this.value);}" placeholder="Ketik kecamatan, nama jalan, atau patokan (simulasi)..." class="flex-1 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-kko-teal"/>
+              <button type="button" onclick="setFaskesLandmark(state.faskesQuery)" class="px-4 py-2 rounded-xl bg-kko-deep hover:bg-kko-med text-white text-xs font-bold shrink-0">Urutkan</button>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${LANDMARK_COORDS.map(lm => `<button type="button" onclick="setFaskesLandmark('${lm.label}')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold border transition ${(refCoords && refCoords.label===lm.label)?'bg-teal-50 border-kko-teal text-kko-deep font-bold':'bg-slate-50 border-slate-200 text-slate-600 hover:border-kko-teal'}">${lm.label}</button>`).join('')}
+            </div>
+            ${topRS ? `
+              <div class="p-3 rounded-xl bg-teal-50/70 border border-teal-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div><span class="px-2 py-0.5 rounded bg-kko-teal text-white text-[10px] font-bold mr-1.5">Terdekat</span><strong class="text-kko-deep">${escapeHtml(topRS.name)}</strong> — <span class="text-slate-600">${topRS.estLabel}</span></div>
+                <span class="px-2 py-0.5 rounded bg-rose-600 text-white text-[10px] font-bold">IGD ${topRS.igd}</span>
+              </div>` : ''}
+          </div>
+
+          <!-- PANEL CHECKLIST PERSIAPAN KUNJUNGAN -->
+          <div class="kko-card space-y-3.5 mt-2">
+              <h3 class="font-heading font-bold text-kko-deep text-sm sm:text-base">Apa Saja yang Perlu Disiapkan? (Tersimpan Lokal)</h3>
+              <div class="flex flex-wrap gap-1.5">
+                ${visitTypes.map(vt => `<button type="button" onclick="state.visitType='${vt}'; saveState(); renderPage(4);" class="px-2.5 py-1 rounded-full text-[11px] font-bold border transition ${state.visitType===vt?'bg-kko-deep text-white border-kko-deep':'bg-white text-slate-600 border-slate-200 hover:border-kko-teal'}">${vt}</button>`).join('')}
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
+              ${activePrep.map((item, idx) => {
+                const ck = `${state.visitType}_${idx}`;
+                const checked = !!(state.prepChecks && state.prepChecks[ck]);
+                return `
+                  <label class="flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer transition ${checked?'bg-emerald-50 border-emerald-200':'bg-slate-50 border-slate-200'}">
+                    <input type="checkbox" ${checked?'checked':''} onchange="togglePrepCheck('${ck}')" class="mt-0.5 accent-kko-teal shrink-0"/>
+                    <div><div class="text-[10px] font-extrabold uppercase tracking-wide text-kko-teal">${item.grp}</div><div class="text-slate-700 leading-snug ${checked?'line-through text-slate-400':''}">${item.text}</div></div>
+                  </label>`;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- GRID KARTU RS -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-2">
+            ${rsList.map((r, idx) => `
+              <article class="kko-card kko-card-hover p-0 overflow-visible flex flex-col min-h-[380px] ${idx===0?'ring-2 ring-kko-teal':''}">
+                <div class="relative aspect-video bg-kko-deep overflow-hidden rounded-t-[16px]">
+                  <img src="${r.img}" alt="Foto ${escapeHtml(r.name)}" loading="lazy" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='${RS_FALLBACK_SVG}';"/>
+                  <div class="absolute inset-0 bg-gradient-to-t from-kko-deep/65 via-transparent to-kko-deep/20 pointer-events-none"></div>
+                  <span class="kko-pill absolute top-2.5 left-2.5 px-2.5 py-0.5 bg-rose-600 text-white text-[10px] font-bold tabular-nums">IGD ${r.igd}</span>
+                  <span class="kko-pill absolute top-2.5 right-2.5 px-2.5 py-0.5 bg-kko-deep/85 backdrop-blur-xs text-white text-[10px] font-bold">${r.tipe}</span>
+                  ${idx===0?'<span class="kko-pill absolute bottom-2.5 left-2.5 px-2.5 py-0.5 bg-amber-400 text-kko-deep text-[10px] font-extrabold shadow">Rekomendasi Terdekat</span>':''}
+                </div>
+                <div class="p-4 flex-1 flex flex-col justify-between gap-3 text-xs">
+                  <div class="space-y-1.5">
+                    <h4 class="font-heading font-bold text-kko-deep text-sm">${escapeHtml(r.name)}</h4>
+                    <p class="text-slate-600">${escapeHtml(r.addr)}</p>
+                    <div class="flex flex-wrap gap-1.5 text-[10px] font-bold">
+                      <span class="kko-pill px-2.5 py-0.5 bg-slate-100 text-slate-700 tabular-nums">${r.kec} (${r.estLabel})</span>
+                      <span class="kko-pill px-2.5 py-0.5 bg-teal-50 text-kko-med tabular-nums">${r.jam}</span>
+                    </div>
+                    <p class="text-slate-500 text-[11px] leading-relaxed">${escapeHtml(r.profil)}</p>
+                    <div class="text-[10px] text-slate-500 pt-1 tabular-nums"><strong>Fasilitas:</strong> ${r.icu} • ${r.rad}</div>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5 pt-2.5 border-t border-slate-100">
+                    <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.name + ' Makassar')}" target="_blank" rel="noopener noreferrer" class="kko-pill px-3 py-1.5 bg-kko-teal hover:bg-kko-med text-white font-bold text-[11px]">Buka Peta</a>
+                    <button onclick="copyText('${r.name} | ${r.addr} | Koordinat: ${r.coord}','Shareloc & koordinat disalin!')" class="kko-pill px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-kko-deep font-bold text-[11px]">Salin Shareloc</button>
+                    <button onclick="toggleComp('${r.id}')" class="kko-pill px-3 py-1.5 border font-bold text-[11px] ${state.compareIds.includes(r.id)?'bg-amber-50 border-amber-400 text-amber-800':'bg-white border-slate-200 text-slate-600'}">${state.compareIds.includes(r.id)?'✓ Banding':'+ Banding'}</button>
+                  </div>
+                </div>
+              </article>`).join('')}
+          </div>
+          <div class="kko-card space-y-3 overflow-x-auto">
+            <h3 class="font-heading font-bold text-kko-deep text-base">Komparator 2–3 Faskes Makassar (Simulasi)</h3>
+            <table class="w-full text-xs text-left border-collapse">
+              <thead><tr class="border-b border-slate-200"><th class="py-2 pr-3 text-slate-500">Kriteria</th>${sel.map(r=>`<th class="py-2 px-3 font-bold text-kko-deep">${r.name}</th>`).join('')}</tr></thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr><td class="py-2 pr-3 font-semibold text-slate-600">Kecamatan / Jarak</td>${sel.map(r=>`<td class="py-2 px-3">${r.kec} (${r.jarak})</td>`).join('')}</tr>
+                <tr><td class="py-2 pr-3 font-semibold text-slate-600">IGD</td>${sel.map(r=>`<td class="py-2 px-3 font-bold text-rose-600">${r.igd}</td>`).join('')}</tr>
+                <tr><td class="py-2 pr-3 font-semibold text-slate-600">Intensif</td>${sel.map(r=>`<td class="py-2 px-3">${r.icu}</td>`).join('')}</tr>
+                <tr><td class="py-2 pr-3 font-semibold text-slate-600">Penunjang</td>${sel.map(r=>`<td class="py-2 px-3">${r.rad}</td>`).join('')}</tr>
+              </tbody>
+            </table>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600">
+              <strong>Alur Rujukan Berjenjang:</strong> 1. Puskesmas/Klinik (FKTP) → 2. RS Tipe C/B (FKTL) → 3. RS Rujukan Tersier. <em>Darurat: langsung IGD tanpa surat rujukan.</em>
+            </div>
+          </div>
+        </div>`;
+    }
+    function startP3KTimer() {
+      if (p3kTimerInterval) clearInterval(p3kTimerInterval);
+      p3kTimerInterval = setInterval(() => {
+        if (p3kSecLeft <= 0) { clearInterval(p3kTimerInterval); showToast('Siklus 2 menit P3K selesai — evaluasi ulang!', 'warn'); return; }
+        p3kSecLeft--;
+        const el = document.getElementById('p3kTimerDisplay');
+        if (el) el.textContent = `${String(Math.floor(p3kSecLeft/60)).padStart(2,'0')}:${String(p3kSecLeft%60).padStart(2,'0')}`;
+      }, 1000);
+    }
+    function resetP3KTimer() {
+      if (p3kTimerInterval) clearInterval(p3kTimerInterval);
+      p3kSecLeft = 120;
+      const el = document.getElementById('p3kTimerDisplay');
+      if (el) el.textContent = '02:00';
+    }
+
+    function toggleComp(id) {
+      const i = state.compareIds.indexOf(id);
+      if (i >= 0) state.compareIds.splice(i, 1);
+      else if (state.compareIds.length < 3) state.compareIds.push(id);
+      else showToast('Maksimal 3 RS untuk perbandingan.', 'warn');
+      saveState(); renderPage(4);
+    }
+
+    // HALAMAN 5: KAMUS ICD-10
+    function widgetICD() {
+      return `
+        <div class="kko-card flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="font-heading font-bold text-kko-deep text-base">Matrix Sistem Organ & Kode ICD-10</h3>
+            <p class="text-xs text-slate-500">Pilih gaya bahasa penjelasan atau gunakan filter sub-tab sistem organ di bawah.</p>
+          </div>
+          <div class="flex bg-slate-100 p-0.5 rounded-xl text-xs font-bold">
+            <button onclick="state.icdTone='awam'; showToast('Mode Bahasa Awam aktif.','info'); renderPage(5);" class="px-3 py-1.5 rounded-lg ${state.icdTone==='awam'?'bg-white text-kko-deep shadow-sm':'text-slate-500'}">Bahasa Awam</button>
+            <button onclick="state.icdTone='klinis'; showToast('Mode Istilah Klinis aktif.','info'); renderPage(5);" class="px-3 py-1.5 rounded-lg ${state.icdTone==='klinis'?'bg-white text-kko-deep shadow-sm':'text-slate-500'}">Istilah Klinis</button>
+          </div>
+        </div>`;
+    }
+
+    // HALAMAN 6: OBAT & CEK DUPLIKASI
+    function widgetDrugs() {
+      const opts = ['Paracetamol 500 mg','Obat Flu Kombinasi','Ibuprofen 400 mg','Asam Mefenamat 500 mg','Antasida Tablet'];
+      const hasDupPara = state.dupMeds.includes('Paracetamol 500 mg') && state.dupMeds.includes('Obat Flu Kombinasi');
+      const hasDupNSAID = state.dupMeds.includes('Ibuprofen 400 mg') && state.dupMeds.includes('Asam Mefenamat 500 mg');
+      return `
+        <div class="kko-card space-y-3">
+          <h3 class="font-heading font-bold text-kko-deep text-base">Cek Duplikasi Zat Aktif (Edukasi)</h3>
+          <div class="flex flex-wrap gap-2">
+            ${opts.map(m => `<button onclick="toggleArr(state.dupMeds,'${m}'); renderPage(6);" class="px-3 py-1.5 rounded-full text-xs font-bold border ${state.dupMeds.includes(m)?'bg-kko-deep text-white border-kko-deep':'bg-white text-slate-600 border-slate-200'}">${state.dupMeds.includes(m)?'✓ ':''}${m}</button>`).join('')}
+          </div>
+          <div class="p-3 rounded-xl border text-xs ${hasDupPara||hasDupNSAID?'bg-kko-redBg border-rose-300 text-rose-800':'bg-emerald-50 border-emerald-200 text-emerald-800'}">
+            ${hasDupPara ? '<strong>Peringatan:</strong> Obat flu kombinasi sering mengandung <em>paracetamol</em> — risiko duplikasi dosis hati!' : ''}
+            ${hasDupNSAID ? '<strong>Peringatan:</strong> Duplikasi NSAID (Ibuprofen + Asam Mefenamat) meningkatkan risiko iritasi lambung.' : ''}
+            ${!hasDupPara && !hasDupNSAID ? 'Tidak terdeteksi duplikasi zat aktif dari kombinasi yang dipilih (edukatif).' : ''}
+          </div>
+        </div>`;
+    }
+
+    // HALAMAN 7: LAB & RADIOLOGI
+    function widgetLab() {
+      return `
+        <div class="kko-card grid grid-cols-1 md:grid-cols-3 gap-4">
+          ${[
+            { label: 'Hemoglobin (Dewasa)', val: '12–17 g/dL', pct: 65, color: 'bg-rose-500' },
+            { label: 'Gula Darah Puasa', val: '70–99 mg/dL', pct: 48, color: 'bg-kko-teal' },
+            { label: 'Kolesterol Total', val: '< 200 mg/dL', pct: 55, color: 'bg-amber-500' }
+          ].map(x => `
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+              <div class="flex justify-between text-xs"><strong class="text-kko-deep">${x.label}</strong><span class="font-mono font-bold text-slate-600">${x.val}</span></div>
+              <div class="h-2.5 rounded-full bg-slate-200 overflow-hidden"><div class="h-full rounded-full ${x.color}" style="width:${x.pct}%"></div></div>
+              <div class="text-[10px] text-slate-500">Visualisasi rentang edukatif (bukan diagnosis).</div>
+            </div>`).join('')}
+        </div>`;
+    }
+
+    // HALAMAN 8: IBU & KEHAMILAN
+    function widgetMom() {
+      const stages = ['Trimester 1','Trimester 2','Trimester 3','Persalinan & Nifas'];
+      return `
+        <div class="kko-card space-y-3">
+          <h3 class="font-heading font-bold text-kko-deep text-base">Timeline Interaktif Kehamilan & Nifas</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            ${stages.map(s => `<button onclick="state.pregStage='${s}'; renderPage(8);" class="p-3 rounded-xl text-xs font-bold border transition ${state.pregStage===s?'bg-kko-teal text-white border-kko-teal shadow':'bg-slate-50 text-slate-600 border-slate-200'}">${s}</button>`).join('')}
+          </div>
+          <p class="text-xs text-slate-600 bg-teal-50/70 p-3 rounded-xl border border-teal-200">
+            Tahap aktif: <strong>${state.pregStage}</strong> — Gunakan filter sub-tab di bawah untuk membaca detail nutrisi, persiapan, dan <em>red flags</em>.
+          </p>
+        </div>`;
+    }
+
+    // HALAMAN 9: ANAK & IMUNISASI
+    function widgetKids() {
+      return `
+        <div class="kko-card grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
+          ${[['0–1 Bln','HB-0 & BCG'],['2–4 Bln','Polio, DPT-HB-Hib, PCV'],['9 Bln','MR (Campak-Rubela)'],['6–24 Bln','MPASI Bertahap']].map(x =>
+            `<div class="p-3 rounded-xl bg-teal-50/60 border border-teal-200"><div class="font-extrabold text-kko-teal">${x[0]}</div><div class="font-semibold text-kko-deep mt-0.5">${x[1]}</div></div>`
+          ).join('')}
+        </div>`;
+    }
+
+    // HALAMAN 10: LANSIA & AUDIT RISIKO JATUH
+    function widgetElderly() {
+      const items = ['Pencahayaan koridor & kamar mandi cukup terang','Tersedia pegangan tangan / keset anti-selip','Alas kaki sol karet pas di kaki','Obat rutin sudah direview dokter (<5 jenis / aman)'];
+      const score = state.fallChecks.filter(Boolean).length;
+      return `
+        <div class="kko-card space-y-3">
+          <div class="flex justify-between items-center"><h3 class="font-heading font-bold text-kko-deep text-base">Audit Cepat Risiko Jatuh di Rumah</h3><span class="px-3 py-1 rounded-full text-xs font-extrabold ${score>=3?'bg-emerald-100 text-emerald-800':'bg-amber-100 text-amber-800'}">Skor Aman: ${score}/4</span></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${items.map((it, i) => `<label class="flex items-center gap-2 p-2.5 rounded-xl border text-xs cursor-pointer ${state.fallChecks[i]?'bg-emerald-50 border-emerald-200':'bg-slate-50 border-slate-200'}"><input type="checkbox" ${state.fallChecks[i]?'checked':''} onchange="state.fallChecks[${i}]=!state.fallChecks[${i}]; saveState(); renderPage(10);" class="accent-kko-teal"/>${it}</label>`).join('')}
+          </div>
+        </div>`;
+    }
+
+    // HALAMAN 11: MENTAL & SIMULATOR NAPAS 4-7-8
+    function widgetMental() {
+      return `
+        <div class="kko-card flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div class="space-y-2 max-w-md">
+            <h3 class="font-heading font-bold text-kko-deep text-lg">Simulator Napas Relaksasi 4-7-8</h3>
+            <p class="text-xs sm:text-sm text-slate-600">Tarik napas 4 detik, tahan 7 detik, hembuskan perlahan 8 detik untuk menenangkan respons stres.</p>
+            <div class="flex gap-2 pt-1">
+              <button onclick="startBreath()" class="px-4 py-2 rounded-xl bg-kko-teal hover:bg-kko-med text-white text-xs font-bold">Mulai</button>
+              <button onclick="stopBreath()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-kko-deep text-xs font-bold">Berhenti</button>
+            </div>
+          </div>
+          <div id="breathCir" class="w-28 h-28 rounded-full bg-gradient-to-br from-kko-deep to-kko-teal text-white flex flex-col items-center justify-center shadow-lg transition-transform duration-1000 shrink-0">
+            <span id="breathLbl" class="text-xs font-bold">Siap</span>
+            <span id="breathNum" class="text-2xl font-extrabold tabular-nums">4</span>
+          </div>
+        </div>`;
+    }
+    function startBreath() {
+      if (breathInterval) clearInterval(breathInterval);
+      const seq = [{l:'Tarik',s:4,sc:1.12},{l:'Tahan',s:7,sc:1.12},{l:'Hembus',s:8,sc:0.92}];
+      let idx = 0, rem = seq[0].s;
+      const tick = () => {
+        const l = document.getElementById('breathLbl'), n = document.getElementById('breathNum'), c = document.getElementById('breathCir');
+        if (!l) { clearInterval(breathInterval); return; }
+        l.textContent = seq[idx].l; n.textContent = rem; c.style.transform = `scale(${seq[idx].sc})`;
+        rem--; if (rem < 1) { idx = (idx + 1) % seq.length; rem = seq[idx].s; }
+      };
+      tick(); breathInterval = setInterval(tick, 1000);
+    }
+    function stopBreath() {
+      if (breathInterval) clearInterval(breathInterval); breathInterval = null;
+      const l = document.getElementById('breathLbl');
+      if (l) { l.textContent = 'Siap'; document.getElementById('breathNum').textContent = '4'; document.getElementById('breathCir').style.transform = 'scale(1)'; }
+    }
+
+    // HALAMAN 12: SPESIALISASI ORGAN LANJUTAN
+    function widgetSpecialties() {
+      return `
+        <div class="kko-card grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200"><strong class="text-amber-800 block mb-1">Alergi Makanan</strong>Reaksi sistem imun (mis. urtikaria, bengkak bibir, sesak). Dapat berbahaya meski jumlah pemicu sangat sedikit.</div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-kko-deep block mb-1">Intoleransi Makanan</strong>Gangguan pencernaan enzim (mis. laktosa) memicu kembung/diare, umumnya bergantung jumlah porsi.</div>
+        </div>`;
+    }
+
+    // HALAMAN 13: KALKULATOR & KONVERTER
+    function widgetCalculators() {
+      return `
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="kko-card space-y-3">
+            <h3 class="font-heading font-bold text-kko-deep text-sm">IMT, Cairan & BMR</h3>
+            <div class="grid grid-cols-3 gap-2 text-xs">
+              <div><label class="text-slate-500 font-semibold">BB (kg)</label><input id="cW" type="number" value="65" class="w-full border rounded-lg px-2 py-1.5 tabular-nums"/></div>
+              <div><label class="text-slate-500 font-semibold">TB (cm)</label><input id="cH" type="number" value="170" class="w-full border rounded-lg px-2 py-1.5 tabular-nums"/></div>
+              <div><label class="text-slate-500 font-semibold">Usia</label><input id="cA" type="number" value="28" class="w-full border rounded-lg px-2 py-1.5 tabular-nums"/></div>
+            </div>
+            <button onclick="calcBody()" class="w-full py-2 rounded-xl bg-kko-teal text-white text-xs font-bold">Hitung</button>
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="p-2 rounded-lg bg-slate-50"><div class="text-[10px] text-slate-500">IMT</div><div id="rIMT" class="font-extrabold text-kko-deep tabular-nums">22.5</div></div>
+              <div class="p-2 rounded-lg bg-slate-50"><div class="text-[10px] text-slate-500">Air (L)</div><div id="rWat" class="font-extrabold text-kko-teal tabular-nums">2.3</div></div>
+              <div class="p-2 rounded-lg bg-slate-50"><div class="text-[10px] text-slate-500">BMR</div><div id="rBMR" class="font-extrabold text-kko-deep tabular-nums">1600</div></div>
+            </div>
+          </div>
+          <div class="kko-card space-y-3">
+            <h3 class="font-heading font-bold text-kko-deep text-sm">Konverter Satuan Medis</h3>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <input id="convV" type="number" value="100" class="border rounded-lg px-2 py-1.5 tabular-nums"/>
+              <select id="convT" class="border rounded-lg px-2 py-1.5">
+                <option value="glu">Glukosa mg/dL → mmol/L</option>
+                <option value="chol">Kolesterol mg/dL → mmol/L</option>
+                <option value="temp">Suhu °C → °F</option>
+                <option value="kg">Berat kg → lb</option>
+              </select>
+            </div>
+            <button onclick="calcConv()" class="w-full py-2 rounded-xl bg-kko-deep text-white text-xs font-bold">Konversi</button>
+            <div class="p-3 rounded-lg bg-slate-50 text-center font-extrabold text-lg text-kko-deep tabular-nums" id="rConv">5.55</div>
+          </div>
+          <div class="kko-card space-y-3">
+            <h3 class="font-heading font-bold text-kko-deep text-sm">Usia Kehamilan (HPHT)</h3>
+            <input id="hphtIn" type="date" onchange="calcHPHT()" class="w-full border rounded-lg px-3 py-2 text-xs tabular-nums"/>
+            <div id="rHPHT" class="p-3 rounded-lg bg-teal-50 text-center text-xs font-bold text-kko-deep">Pilih tanggal HPHT</div>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="kko-card space-y-2.5">
+            <h3 class="font-heading font-bold text-kko-deep text-sm">Pengingat Obat Lokal</h3>
+            <div class="flex gap-2"><input id="remN" placeholder="Nama obat/vitamin" class="flex-1 border rounded-lg px-3 py-1.5 text-xs"/><input id="remT" type="time" value="08:00" class="border rounded-lg px-2 py-1.5 text-xs"/><button onclick="addRem()" class="px-3 py-1.5 rounded-lg bg-kko-deep text-white text-xs font-bold">+</button></div>
+            <div id="remList" class="divide-y divide-slate-100"></div>
+          </div>
+          <div class="kko-card space-y-2.5">
+            <h3 class="font-heading font-bold text-kko-deep text-sm">Tracker Tekanan Darah Lokal</h3>
+            <div class="flex gap-2"><input id="bpSys" type="number" placeholder="Sistolik" class="w-24 border rounded-lg px-2 py-1.5 text-xs"/><input id="bpDia" type="number" placeholder="Diastolik" class="w-24 border rounded-lg px-2 py-1.5 text-xs"/><input id="bpNote" placeholder="Catatan" class="flex-1 border rounded-lg px-2 py-1.5 text-xs"/><button onclick="addBP()" class="px-3 py-1.5 rounded-lg bg-kko-teal text-white text-xs font-bold">Simpan</button></div>
+            <div id="bpList" class="divide-y divide-slate-100"></div>
+          </div>
+        </div>`;
+    }
+    function calcBody() {
+      const w = Number(document.getElementById('cW')?.value || 65), h = Number(document.getElementById('cH')?.value || 170) / 100, a = Number(document.getElementById('cA')?.value || 28);
+      animateCountUp(document.getElementById('rIMT'), w / (h * h), 1);
+      animateCountUp(document.getElementById('rWat'), (w * 35) / 1000, 2);
+      animateCountUp(document.getElementById('rBMR'), 10 * w + 6.25 * (h * 100) - 5 * a + 5, 0);
+    }
+    function calcConv() {
+      const v = Number(document.getElementById('convV')?.value || 0), t = document.getElementById('convT')?.value;
+      const res = t === 'glu' ? v / 18.018 : t === 'chol' ? v / 38.67 : t === 'temp' ? (v * 9 / 5) + 32 : v * 2.20462;
+      animateCountUp(document.getElementById('rConv'), res, 2);
+    }
+    function calcHPHT() {
+      const d = document.getElementById('hphtIn')?.value; if (!d) return;
+      const diff = Math.floor((Date.now() - new Date(d).getTime()) / 86400000);
+      document.getElementById('rHPHT').textContent = `≈ ${Math.max(0, Math.floor(diff / 7))} minggu ${Math.max(0, diff % 7)} hari`;
+    }
+    function renderReminders() {
+      const el = document.getElementById('remList'); if (!el) return;
+      el.innerHTML = state.reminders.map(r => `<div class="py-2 flex justify-between items-center text-xs"><label class="flex items-center gap-2 cursor-pointer ${r.done?'line-through text-slate-400':''}"><input type="checkbox" ${r.done?'checked':''} onchange="const x=state.reminders.find(i=>i.id===${r.id});x.done=!x.done;saveState();renderReminders();" class="accent-kko-teal"/><strong>${escapeHtml(r.name)}</strong><span class="px-1.5 py-0.5 rounded bg-slate-100 tabular-nums">${r.time}</span></label><button onclick="state.reminders=state.reminders.filter(i=>i.id!==${r.id});saveState();renderReminders();" class="text-rose-500 font-bold">Hapus</button></div>`).join('') || `<p class="text-xs text-slate-400 py-2">Kosong.</p>`;
+    }
+    function addRem() {
+      const n = document.getElementById('remN').value.trim(), t = document.getElementById('remT').value || '08:00';
+      if (!n) return showToast('Isi nama obat terlebih dahulu.', 'warn');
+      state.reminders.push({ id: Date.now(), name: n, time: t, done: false }); saveState(); renderReminders();
+      document.getElementById('remN').value = ''; showToast('Pengingat obat ditambahkan.', 'success');
+    }
+    function renderBP() {
+      const el = document.getElementById('bpList'); if (!el) return;
+      el.innerHTML = state.bpLogs.map(b => `<div class="py-2 flex justify-between text-xs"><span class="tabular-nums font-bold text-kko-deep">${b.sys}/${b.dia} mmHg <span class="font-normal text-slate-500">• ${b.date} ${b.note?'('+escapeHtml(b.note)+')':''}</span></span><button onclick="state.bpLogs=state.bpLogs.filter(i=>i.id!==${b.id});saveState();renderBP();" class="text-rose-500 font-bold">Hapus</button></div>`).join('') || `<p class="text-xs text-slate-400 py-2">Belum ada catatan.</p>`;
+    }
+    function addBP() {
+      const sys = Number(document.getElementById('bpSys').value), dia = Number(document.getElementById('bpDia').value), note = document.getElementById('bpNote').value.trim();
+      if (!sys || !dia) return showToast('Isi sistolik & diastolik.', 'warn');
+      state.bpLogs.unshift({ id: Date.now(), date: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }), sys, dia, note }); saveState(); renderBP();
+      showToast('Catatan tekanan darah disimpan lokal.', 'success');
+    }
+
+    // HALAMAN 14: DOCTOR BRIEF
+    function buildBriefText() {
+      const t = state.triage;
+      const bp = state.bpLogs[0] ? `${state.bpLogs[0].sys}/${state.bpLogs[0].dia} mmHg (${state.bpLogs[0].date})` : '—';
+      const pins = state.pinnedBrief.length ? state.pinnedBrief.map((p, i) => ` ${i + 1}. [${p.id}] ${p.title}`).join('\n') : ' (Belum ada item disematkan)';
+      return [
+        '=== KLINIK KESEHATAN ONLINE KKO — DOCTOR VISIT BRIEF ===',
+        'Demo Portofolio REZAWEB.ID | Zero-PII | Bukan Rekam Medis Resmi',
+        `Tanggal       : ${new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}`,
+        `Profil Anonim : ${state.profile}`,
+        `Keluhan Triage: ${t.bodyPart} — ${t.mainSymptom} (Nyeri ${t.pain}/10, ${t.duration}, ${t.pattern})`,
+        `Urgensi Awal  : ${t.urgency}${t.redFlag ? ' [RED FLAG]' : ''}`,
+        `Tensi Terakhir: ${bp}`,
+        `Obat Aktif    : ${state.brief.activeMeds}`,
+        `Alergi        : ${state.brief.allergies}`,
+        'Item Edukasi Disematkan:',
+        pins
+      ].join('\n');
+    }
+    function buildPrintableHTML() {
+      const txt = escapeHtml(buildBriefText());
+      return `<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>KKO — Doctor Visit Brief</title><style>body{font-family:Inter,Arial,sans-serif;padding:32px;color:#0f172a;max-width:760px;margin:0 auto}h1{color:#06283D;font-size:20px;margin:0 0 4px}p.sub{color:#0E5A7A;font-size:12px;margin:0 0 18px;border-bottom:2px solid #14919B;padding-bottom:10px}pre{background:#f8fafc;border:1px solid #cbd5e1;padding:18px;border-radius:10px;white-space:pre-wrap;font-size:13px;line-height:1.6}@media print{button{display:none}}</style></head><body><h1>Klinik Kesehatan Online KKO — Doctor Visit Brief</h1><p class="sub">Demo Portofolio REZAWEB.ID • Zero-PII • Bukan Layanan/Rekam Medis Resmi</p><pre>${txt}</pre><p style="font-size:11px;color:#64748b;margin-top:16px">Darurat: 112 • Halo Kemenkes: 1500-567</p><button onclick="window.print()" style="margin-top:12px;padding:10px 18px;background:#06283D;color:#fff;border:none;border-radius:8px;font-weight:bold;cursor:pointer">Cetak / Simpan PDF</button></body></html>`;
+    }
+    function downloadBriefFile(ext = 'html') {
+      const isHtml = ext === 'html';
+      const content = isHtml ? buildPrintableHTML() : buildBriefText();
+      const mime = isHtml ? 'text/html;charset=utf-8' : 'text/plain;charset=utf-8';
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `KKO-Doctor-Brief.${ext}`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Kartu Ringkasan (.${ext}) berhasil diunduh!`, 'success');
+    }
+    function openPrintInNewTab() {
+      try {
+        const blob = new Blob([buildPrintableHTML()], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        window.open(url, '_blank', 'noopener,noreferrer');
+        showToast('Lembar cetak dibuka di tab baru.', 'info');
+      } catch {
+        showToast('Tab baru diblokir — gunakan Unduh .HTML.', 'warn');
+      }
+    }
+    function shareBriefWhatsApp() {
+      const msg = buildBriefText();
+      copyText(msg, 'Format WhatsApp disalin ke clipboard!');
+      try {
+        window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+      } catch {}
+    }
+    function widgetDoctorBrief() {
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-7 kko-card space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <div class="flex items-center gap-2.5">${getKKOEmblemSVG('mono', 36)}<div><h3 class="font-heading font-bold text-kko-deep text-base">Doctor Visit Brief (1 Layar)</h3><p class="text-[11px] text-slate-500">KKO • Zero-PII • Otomatis sinkron lokal</p></div></div>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="copyText(buildBriefText(),'Ringkasan Doctor Brief disalin!')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-kko-deep text-xs font-bold">Salin Teks</button>
+                <button onclick="shareBriefWhatsApp()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Kirim WhatsApp</button>
+                <button onclick="downloadBriefFile('html')" class="px-3 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-kko-med border border-teal-200 text-xs font-bold">Unduh Kartu</button>
+                <button onclick="openPrintModal()" class="px-3 py-1.5 rounded-xl bg-kko-teal hover:bg-kko-med text-white text-xs font-bold">Cetak / PDF</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div><label class="font-bold text-slate-600">Obat Aktif (Lokal)</label><input value="${escapeHtml(state.brief.activeMeds)}" oninput="state.brief.activeMeds=this.value; saveState();" class="w-full border rounded-xl px-3 py-2 mt-1"/></div>
+              <div><label class="font-bold text-slate-600">Alergi (Lokal)</label><input value="${escapeHtml(state.brief.allergies)}" oninput="state.brief.allergies=this.value; saveState();" class="w-full border rounded-xl px-3 py-2 mt-1"/></div>
+            </div>
+            <pre class="kko-doc-sheet p-4 sm:p-5 text-xs font-mono whitespace-pre-wrap leading-relaxed text-slate-800">${escapeHtml(buildBriefText())}</pre>
+          </div>
+          <div class="lg:col-span-5 space-y-4">
+            <div class="kko-card space-y-2.5">
+              <h3 class="font-heading font-bold text-kko-deep text-sm">Item Disematkan (${state.pinnedBrief.length})</h3>
+              <div class="space-y-2 max-h-56 overflow-y-auto">
+                ${state.pinnedBrief.map(p => `<div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100 flex justify-between items-start gap-2 text-xs"><div><span class="font-mono font-bold text-kko-teal">${p.id}</span> <strong>${escapeHtml(p.title)}</strong></div><button onclick="unpinFromBrief('${p.id}')" class="text-rose-500 font-bold shrink-0">×</button></div>`).join('') || `<p class="text-xs text-slate-400">Klik "Kirim ke Doctor Brief" pada kartu edukasi mana saja.</p>`}
+              </div>
+            </div>
+            <div class="kko-card space-y-2">
+              <h3 class="font-heading font-bold text-kko-deep text-sm">Riwayat Triage Lokal (${state.history.length})</h3>
+              <div class="space-y-1.5 max-h-40 overflow-y-auto">${state.history.map(h => `<div class="text-xs p-2 rounded-lg bg-slate-50"><div class="text-[10px] text-slate-400">${h.date} • ${h.profile}</div><div class="font-semibold text-kko-deep">${escapeHtml(h.summary)}</div></div>`).join('') || `<p class="text-xs text-slate-400">Belum ada riwayat.</p>`}</div>
+              <button onclick="askClearAll()" class="w-full py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold">Hapus Semua Data</button>
+            </div>
+          </div>
+        </div>`;
+    }
+    function openPrintModal() {
+      document.getElementById('printFallbackContent').textContent = buildBriefText();
+      document.getElementById('printFallbackModal').classList.remove('hidden');
+      document.getElementById('printFallbackModal').classList.add('flex');
+    }
+    function closePrintModal() {
+      document.getElementById('printFallbackModal').classList.add('hidden');
+      document.getElementById('printFallbackModal').classList.remove('flex');
+    }
+    function tryNativePrint() {
+      try { window.print(); } catch { showToast('Print diblokir iframe; gunakan tombol Salin Teks.', 'warn'); }
+    }
+
+    // HALAMAN 15: TATA KELOLA & SUMBER
+    function widgetGovernance() {
+      return `
+        <div class="kko-card overflow-x-auto space-y-3">
+          <h3 class="font-heading font-bold text-kko-deep text-base">Tabel Sumber & Dasar Informasi (Pemisahan Kerangka Rujukan)</h3>
+          <table class="w-full text-xs text-left border-collapse">
+            <thead><tr class="border-b border-slate-200 text-slate-500"><th class="py-2 pr-3">Kategori</th><th class="py-2 px-3">Kerangka / Rujukan</th><th class="py-2 pl-3">Status Demo</th></tr></thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr><td class="py-2 pr-3 font-bold text-kko-deep">Klasifikasi Klinis</td><td class="py-2 px-3">WHO ICD-10/ICD-11, LOINC/SNOMED CT & ATC/INN</td><td class="py-2 pl-3">Konsep Edukasi</td></tr>
+              <tr><td class="py-2 pr-3 font-bold text-kko-deep">Regulasi Privasi</td><td class="py-2 px-3">UU No. 27/2022 (PDP) & Permenkes No. 24/2022 (RME)</td><td class="py-2 pl-3">Simulasi Zero-PII</td></tr>
+              <tr><td class="py-2 pr-3 font-bold text-kko-deep">Rujukan Publik</td><td class="py-2 px-3">BPOM RI & Kementerian Kesehatan RI (1500-567)</td><td class="py-2 pl-3">Edukasi Umum</td></tr>
+              <tr><td class="py-2 pr-3 font-bold text-kko-deep">Faskes Makassar</td><td class="py-2 px-3">Daftar RS & Puskesmas per kecamatan</td><td class="py-2 pl-3">Simulasi Portofolio (Des 2026)</td></tr>
+            </tbody>
+          </table>
+        </div>`;
+    }
+
+    // INIT
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('sidebarLogoContainer').innerHTML = getKKOEmblemSVG('badge', 38);
+      document.getElementById('footerLogoContainer').innerHTML = getKKOEmblemSVG('badge', 42);
+      document.getElementById('printModalLogo').innerHTML = getKKOEmblemSVG('badge', 24);
+      setDisplayMode(state.mode);
+      updateBriefBadge();
+      navigateTo(state.page);
+    });
+  </script>
+</body>
+</html>
